@@ -1072,12 +1072,7 @@ export interface CheckoutLineItem {
   quantity: number;
 }
 
-export async function createShopifyCheckout(
-  items: CheckoutLineItem[],
-  platformStoreId: number,
-  /** URL Shopify should link back to from its checkout (e.g. the branded storefront home). */
-  returnUrl?: string,
-): Promise<string> {
+export async function createShopifyCheckout(items: CheckoutLineItem[], platformStoreId: number): Promise<string> {
   const config = await getShopifyConfig();
   if (!config || !config.storefrontToken) {
     throw new Error("Shopify Storefront API is not configured.");
@@ -1097,15 +1092,9 @@ export async function createShopifyCheckout(
     }`;
 
   // Build cart attributes. `platform_store_id` is propagated to the order's
-  // note_attributes and used by the orders/create webhook for store routing.
-  // `_return_to` is a Shopify-recognised attribute that sets the
-  // "Return to store" / "Continue shopping" link inside Shopify's checkout UI.
-  const attributes: Array<{ key: string; value: string }> = [
-    { key: "platform_store_id", value: String(platformStoreId) },
-  ];
-  if (returnUrl) {
-    attributes.push({ key: "_return_to", value: returnUrl });
-  }
+  // Propagated by Shopify to the order's note_attributes — this is the
+  // authoritative store-routing key read back in the orders/create webhook.
+  const attributes = [{ key: "platform_store_id", value: String(platformStoreId) }];
 
   const res = await fetch(`https://${config.storeUrl}/api/${API_VERSION}/graphql.json`, {
     method: "POST",
@@ -1139,17 +1128,6 @@ export async function createShopifyCheckout(
   if (userErrors.length) throw new Error(`Shopify cart error: ${userErrors[0].message}`);
   const url = data.data?.cartCreate?.cart?.checkoutUrl;
   if (!url) throw new Error("Shopify did not return a checkout URL.");
-
-  // Append the return URL directly to the checkout URL. Shopify's checkout
-  // server reads the `return_to` query parameter and uses it for the
-  // "Return to store" / "Continue shopping" link. This is more reliable than
-  // the `_return_to` cart attribute, which is a theme-level convention that
-  // Shopify's server-generated checkoutUrl does not automatically respect.
-  if (returnUrl) {
-    const parsed = new URL(url);
-    parsed.searchParams.set("return_to", returnUrl);
-    return parsed.toString();
-  }
   return url;
 }
 
