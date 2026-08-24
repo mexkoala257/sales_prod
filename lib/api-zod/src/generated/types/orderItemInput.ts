@@ -5,6 +5,7 @@
  * Multi-Brand Shopify E-Commerce & B2B Wholesale Portal API
  * OpenAPI spec version: 0.1.0
  */
+import type { TeamMemberPersonalization } from './teamMemberPersonalization';
 
 export interface OrderItemInput {
   productId: number;
@@ -12,4 +13,5 @@ export interface OrderItemInput {
   quantity: number;
   unitPrice: number;
   artworkId?: number;
+  teamMember?: TeamMemberPersonalization;
 }

@@ -2305,6 +2305,21 @@ components:
           type: ["string", "null"]
         artworkUrl:
           type: ["string", "null"]
+        teamMember:
+          allOf:
+            - $ref: "#/components/schemas/TeamMemberPersonalization"
+          nullable: true
+
+    TeamMemberPersonalization:
+      type: object
+      required: [memberName, printedName]
+      properties:
+        memberName:
+          type: string
+          description: Team member name used for production reference
+        printedName:
+          type: string
+          description: Text to print on the item
 
     WholesaleOrderInput:
       type: object
@@ -2356,6 +2371,8 @@ components:
           type: number
         artworkId:
           type: number
+        teamMember:
+          $ref: "#/components/schemas/TeamMemberPersonalization"
 
     OrderStatusUpdate:
       type: object

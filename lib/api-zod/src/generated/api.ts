@@ -658,7 +658,11 @@ export const ListAllOrdersResponseItem = zod.object({
   "lineTotal": zod.number(),
   "artworkId": zod.number().nullish(),
   "artworkName": zod.string().nullish(),
-  "artworkUrl": zod.string().nullish()
+  "artworkUrl": zod.string().nullish(),
+  "teamMember": zod.object({
+  "memberName": zod.string().describe('Team member name used for production reference'),
+  "printedName": zod.string().describe('Text to print on the item')
+}).nullish()
 })).optional(),
   "createdAt": zod.string()
 })
@@ -705,7 +709,11 @@ export const UpdateOrderStatusSuperAdminResponse = zod.object({
   "lineTotal": zod.number(),
   "artworkId": zod.number().nullish(),
   "artworkName": zod.string().nullish(),
-  "artworkUrl": zod.string().nullish()
+  "artworkUrl": zod.string().nullish(),
+  "teamMember": zod.object({
+  "memberName": zod.string().describe('Team member name used for production reference'),
+  "printedName": zod.string().describe('Text to print on the item')
+}).nullish()
 })).optional(),
   "createdAt": zod.string()
 })
@@ -890,7 +898,11 @@ export const GetStoreDashboardResponse = zod.object({
   "lineTotal": zod.number(),
   "artworkId": zod.number().nullish(),
   "artworkName": zod.string().nullish(),
-  "artworkUrl": zod.string().nullish()
+  "artworkUrl": zod.string().nullish(),
+  "teamMember": zod.object({
+  "memberName": zod.string().describe('Team member name used for production reference'),
+  "printedName": zod.string().describe('Text to print on the item')
+}).nullish()
 })).optional(),
   "createdAt": zod.string()
 }))
@@ -1572,7 +1584,11 @@ export const ListAdminOrdersResponseItem = zod.object({
   "lineTotal": zod.number(),
   "artworkId": zod.number().nullish(),
   "artworkName": zod.string().nullish(),
-  "artworkUrl": zod.string().nullish()
+  "artworkUrl": zod.string().nullish(),
+  "teamMember": zod.object({
+  "memberName": zod.string().describe('Team member name used for production reference'),
+  "printedName": zod.string().describe('Text to print on the item')
+}).nullish()
 })).optional(),
   "createdAt": zod.string()
 })
@@ -1614,7 +1630,11 @@ export const GetAdminOrderResponse = zod.object({
   "lineTotal": zod.number(),
   "artworkId": zod.number().nullish(),
   "artworkName": zod.string().nullish(),
-  "artworkUrl": zod.string().nullish()
+  "artworkUrl": zod.string().nullish(),
+  "teamMember": zod.object({
+  "memberName": zod.string().describe('Team member name used for production reference'),
+  "printedName": zod.string().describe('Text to print on the item')
+}).nullish()
 })).optional(),
   "createdAt": zod.string()
 })
@@ -1660,7 +1680,11 @@ export const UpdateOrderStatusResponse = zod.object({
   "lineTotal": zod.number(),
   "artworkId": zod.number().nullish(),
   "artworkName": zod.string().nullish(),
-  "artworkUrl": zod.string().nullish()
+  "artworkUrl": zod.string().nullish(),
+  "teamMember": zod.object({
+  "memberName": zod.string().describe('Team member name used for production reference'),
+  "printedName": zod.string().describe('Text to print on the item')
+}).nullish()
 })).optional(),
   "createdAt": zod.string()
 })
@@ -1803,7 +1827,11 @@ export const ListB2BOrdersResponseItem = zod.object({
   "lineTotal": zod.number(),
   "artworkId": zod.number().nullish(),
   "artworkName": zod.string().nullish(),
-  "artworkUrl": zod.string().nullish()
+  "artworkUrl": zod.string().nullish(),
+  "teamMember": zod.object({
+  "memberName": zod.string().describe('Team member name used for production reference'),
+  "printedName": zod.string().describe('Text to print on the item')
+}).nullish()
 })).optional(),
   "createdAt": zod.string()
 })
@@ -1822,7 +1850,11 @@ export const CreateB2BOrderBody = zod.object({
   "variantId": zod.number().optional(),
   "quantity": zod.number(),
   "unitPrice": zod.number(),
-  "artworkId": zod.number().optional()
+  "artworkId": zod.number().optional(),
+  "teamMember": zod.object({
+  "memberName": zod.string().describe('Team member name used for production reference'),
+  "printedName": zod.string().describe('Text to print on the item')
+}).optional()
 }))
 })
 
@@ -1854,7 +1886,11 @@ export const CreateB2BOrderResponse = zod.object({
   "lineTotal": zod.number(),
   "artworkId": zod.number().nullish(),
   "artworkName": zod.string().nullish(),
-  "artworkUrl": zod.string().nullish()
+  "artworkUrl": zod.string().nullish(),
+  "teamMember": zod.object({
+  "memberName": zod.string().describe('Team member name used for production reference'),
+  "printedName": zod.string().describe('Text to print on the item')
+}).nullish()
 })).optional(),
   "createdAt": zod.string()
 })
@@ -1895,7 +1931,11 @@ export const GetB2BOrderResponse = zod.object({
   "lineTotal": zod.number(),
   "artworkId": zod.number().nullish(),
   "artworkName": zod.string().nullish(),
-  "artworkUrl": zod.string().nullish()
+  "artworkUrl": zod.string().nullish(),
+  "teamMember": zod.object({
+  "memberName": zod.string().describe('Team member name used for production reference'),
+  "printedName": zod.string().describe('Text to print on the item')
+}).nullish()
 })).optional(),
   "createdAt": zod.string()
 })
@@ -2148,7 +2188,11 @@ export const CreateB2COrderBody = zod.object({
   "variantId": zod.number().optional(),
   "quantity": zod.number(),
   "unitPrice": zod.number(),
-  "artworkId": zod.number().optional()
+  "artworkId": zod.number().optional(),
+  "teamMember": zod.object({
+  "memberName": zod.string().describe('Team member name used for production reference'),
+  "printedName": zod.string().describe('Text to print on the item')
+}).optional()
 }))
 })
 
@@ -2180,7 +2224,11 @@ export const CreateB2COrderResponse = zod.object({
   "lineTotal": zod.number(),
   "artworkId": zod.number().nullish(),
   "artworkName": zod.string().nullish(),
-  "artworkUrl": zod.string().nullish()
+  "artworkUrl": zod.string().nullish(),
+  "teamMember": zod.object({
+  "memberName": zod.string().describe('Team member name used for production reference'),
+  "printedName": zod.string().describe('Text to print on the item')
+}).nullish()
 })).optional(),
   "createdAt": zod.string()
 })

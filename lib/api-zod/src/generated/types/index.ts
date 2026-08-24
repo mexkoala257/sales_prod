@@ -98,6 +98,7 @@ export * from './storeUpdate';
 export * from './storeUpdateButtonStyle';
 export * from './storeUpdateFontFamily';
 export * from './storeUpdateHomepageLayout';
+export * from './teamMemberPersonalization';
 export * from './testEmailResult';
 export * from './variantInput';
 export * from './wholesaleOrderInput';

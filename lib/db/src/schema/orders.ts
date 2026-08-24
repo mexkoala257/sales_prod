@@ -1,4 +1,4 @@
-import { pgTable, text, serial, timestamp, integer, numeric, uniqueIndex } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, timestamp, integer, numeric, uniqueIndex, jsonb } from "drizzle-orm/pg-core";
 import { isNotNull } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
@@ -36,6 +36,7 @@ export const orderItemsTable = pgTable("order_items", {
   artworkId: integer("artwork_id"),
   artworkName: text("artwork_name"),
   artworkUrl: text("artwork_url"),
+  teamMember: jsonb("team_member"),
 });
 
 export const insertOrderSchema = createInsertSchema(ordersTable).omit({ id: true, createdAt: true });

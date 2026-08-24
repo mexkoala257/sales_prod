@@ -235,66 +235,158 @@ router.post("/b2b/orders", requireB2BClient, async (req, res): Promise<void> => 
   if (!parsed.success) { res.status(400).json({ error: parsed.error.message }); return; }
 
   const { items, paymentTerms, notes, shippingAddress } = parsed.data as any;
-  const total = items.reduce((sum: number, item: any) => sum + item.unitPrice * item.quantity, 0);
-
-  const [order] = await db
-    .insert(ordersTable)
-    .values({
-      storeId,
-      type: "b2b",
-      status: "received",
-      fulfillmentStep: 1,
-      total: total.toString(),
-      paymentTerms,
-      b2bClientId: clientId,
-      notes,
-      shippingAddress,
-    })
-    .returning();
-
-  // Fetch product names for items
   const [client] = await db.select().from(b2bClientsTable).where(eq(b2bClientsTable.id, clientId));
-  const discountPercent = parseFloat(client?.discountPercent as string ?? "0");
-
-  if (items.length > 0) {
-    const orderItemValues = await Promise.all(
-      items.map(async (item: any) => {
-        const [product] = await db.select().from(productsTable).where(eq(productsTable.id, item.productId));
-        let variantLabel: string | null = null;
-        if (item.variantId) {
-          const [variant] = await db.select().from(productVariantsTable).where(eq(productVariantsTable.id, item.variantId));
-          if (variant) variantLabel = [variant.color, variant.size].filter(Boolean).join(" / ");
-        }
-        let artworkName: string | null = null;
-        let artworkUrl: string | null = null;
-        if (item.artworkId) {
-          const [art] = await db.select().from(artworkTable).where(eq(artworkTable.id, item.artworkId));
-          if (art) { artworkName = art.name; artworkUrl = art.url; }
-        }
-        const lineTotal = item.unitPrice * item.quantity;
-        return {
-          orderId: order.id,
-          productId: item.productId,
-          productName: product?.name ?? "Unknown",
-          variantId: item.variantId ?? null,
-          variantLabel,
-          quantity: item.quantity,
-          unitPrice: item.unitPrice.toString(),
-          lineTotal: lineTotal.toString(),
-          artworkId: item.artworkId ?? null,
-          artworkName,
-          artworkUrl,
-        };
-      })
-    );
-    await db.insert(orderItemsTable).values(orderItemValues);
+  if (!client || client.storeId !== storeId) {
+    res.status(403).json({ error: "B2B client account is not available for this storefront." });
+    return;
   }
+  if (items.length === 0) {
+    res.status(400).json({ error: "Add at least one order item." });
+    return;
+  }
+
+  const discountPercent = parseFloat(client?.discountPercent as string ?? "0");
+  const assignedRows = await db
+    .select({ productId: b2bClientProductsTable.productId })
+    .from(b2bClientProductsTable)
+    .where(eq(b2bClientProductsTable.b2bClientId, clientId));
+  const assignedProductIds = new Set(assignedRows.map(row => row.productId));
+
+  const validatedItems: Array<{
+    productId: number;
+    productName: string;
+    variantId: number | null;
+    variantLabel: string | null;
+    quantity: number;
+    unitPrice: number;
+    artworkId: number | null;
+    artworkName: string | null;
+    artworkUrl: string | null;
+    teamMember: { memberName: string; printedName: string } | null;
+  }> = [];
+
+  for (const item of items) {
+    if (!Number.isInteger(item.quantity) || item.quantity <= 0) {
+      res.status(400).json({ error: "Every item quantity must be a whole number of at least 1." });
+      return;
+    }
+    if (!assignedProductIds.has(item.productId)) {
+      res.status(403).json({ error: "One or more selected products are not available to your account." });
+      return;
+    }
+
+    const [product] = await db.select().from(productsTable).where(
+      and(
+        eq(productsTable.id, item.productId),
+        eq(productsTable.storeId, storeId),
+        eq(productsTable.status, "active"),
+        or(eq(productsTable.channel, "all"), eq(productsTable.channel, "b2b")),
+      ),
+    );
+    if (!product) {
+      res.status(400).json({ error: "One or more selected products are no longer available." });
+      return;
+    }
+
+    let variantId: number | null = null;
+    let variantLabel: string | null = null;
+    if (item.variantId != null) {
+      const [variant] = await db.select().from(productVariantsTable).where(
+        and(eq(productVariantsTable.id, item.variantId), eq(productVariantsTable.productId, product.id)),
+      );
+      if (!variant) {
+        res.status(400).json({ error: "A selected variant does not belong to its product." });
+        return;
+      }
+      variantId = variant.id;
+      variantLabel = [variant.color, variant.size].filter(Boolean).join(" / ");
+    }
+
+    const teamMember = item.teamMember
+      ? {
+          memberName: typeof item.teamMember.memberName === "string" ? item.teamMember.memberName.trim() : "",
+          printedName: typeof item.teamMember.printedName === "string" ? item.teamMember.printedName.trim() : "",
+        }
+      : null;
+    if (teamMember && (!variantId || !teamMember.memberName || !teamMember.printedName)) {
+      res.status(400).json({
+        error: "Every personalized item must include a member name, variant, quantity, and printed name.",
+      });
+      return;
+    }
+
+    let artworkId: number | null = null;
+    let artworkName: string | null = null;
+    let artworkUrl: string | null = null;
+    if (item.artworkId != null) {
+      const [art] = await db.select().from(artworkTable).where(
+        and(eq(artworkTable.id, item.artworkId), eq(artworkTable.b2bClientId, clientId)),
+      );
+      if (!art) {
+        res.status(403).json({ error: "Selected artwork is not available to your account." });
+        return;
+      }
+      artworkId = art.id;
+      artworkName = art.name;
+      artworkUrl = art.url;
+    }
+
+    const unitPrice = Math.round(
+      parseFloat(product.price as string) * (1 - discountPercent / 100) * 100,
+    ) / 100;
+    validatedItems.push({
+      productId: product.id,
+      productName: product.name,
+      variantId,
+      variantLabel,
+      quantity: item.quantity,
+      unitPrice,
+      artworkId,
+      artworkName,
+      artworkUrl,
+      teamMember,
+    });
+  }
+
+  const total = validatedItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+  const { order, orderItems } = await db.transaction(async (tx) => {
+    const [order] = await tx
+      .insert(ordersTable)
+      .values({
+        storeId,
+        type: "b2b",
+        status: "received",
+        fulfillmentStep: 1,
+        total: total.toString(),
+        paymentTerms,
+        b2bClientId: clientId,
+        notes,
+        shippingAddress,
+      })
+      .returning();
+
+    const orderItemValues = validatedItems.map((item) => ({
+      orderId: order.id,
+      productId: item.productId,
+      productName: item.productName,
+      variantId: item.variantId,
+      variantLabel: item.variantLabel,
+      quantity: item.quantity,
+      unitPrice: item.unitPrice.toString(),
+      lineTotal: (item.unitPrice * item.quantity).toString(),
+      artworkId: item.artworkId,
+      artworkName: item.artworkName,
+      artworkUrl: item.artworkUrl,
+      teamMember: item.teamMember,
+    }));
+    const orderItems = await tx.insert(orderItemsTable).values(orderItemValues).returning();
+    return { order, orderItems };
+  });
 
   // Fire-and-forget: push to Shopify as a draft order for fulfillment tracking.
   // Never blocks or fails the local order save.
   void pushOrderToShopify(order.id);
 
-  const orderItems = await db.select().from(orderItemsTable).where(eq(orderItemsTable.orderId, order.id));
   res.status(201).json({
     ...order,
     total: parseFloat(order.total as string),

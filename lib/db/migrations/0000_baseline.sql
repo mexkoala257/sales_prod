@@ -174,7 +174,8 @@ CREATE TABLE IF NOT EXISTS public.order_items (
     line_total   numeric(10,2) NOT NULL,
     artwork_id   integer,
     artwork_name text,
-    artwork_url  text
+    artwork_url  text,
+    team_member   jsonb
 );
 
 CREATE TABLE IF NOT EXISTS public.platform_settings (

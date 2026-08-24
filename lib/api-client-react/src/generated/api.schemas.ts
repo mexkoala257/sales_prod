@@ -882,6 +882,13 @@ export const OrderPaymentTerms = {
   card: 'card',
 } as const;
 
+export interface TeamMemberPersonalization {
+  /** Team member name used for production reference */
+  memberName: string;
+  /** Text to print on the item */
+  printedName: string;
+}
+
 export interface OrderItem {
   id: number;
   orderId: number;
@@ -900,6 +907,7 @@ export interface OrderItem {
   artworkName?: string | null;
   /** @nullable */
   artworkUrl?: string | null;
+  teamMember?: TeamMemberPersonalization | null;
 }
 
 export interface Order {
@@ -944,6 +952,7 @@ export interface OrderItemInput {
   quantity: number;
   unitPrice: number;
   artworkId?: number;
+  teamMember?: TeamMemberPersonalization;
 }
 
 export interface WholesaleOrderInput {
