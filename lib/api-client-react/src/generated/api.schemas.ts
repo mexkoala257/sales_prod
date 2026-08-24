@@ -522,6 +522,32 @@ export const ProductChannel = {
   b2c: 'b2c',
 } as const;
 
+export type CustomizationOptionType = typeof CustomizationOptionType[keyof typeof CustomizationOptionType];
+
+
+export const CustomizationOptionType = {
+  text: 'text',
+  select: 'select',
+} as const;
+
+export interface CustomizationOption {
+  /** @minLength 1 */
+  id: string;
+  type: CustomizationOptionType;
+  /** @minLength 1 */
+  label: string;
+  helpText?: string;
+  required: boolean;
+  defaultValue?: string;
+  /**
+     * @minimum 1
+     * @maximum 200
+     */
+  maxLength?: number;
+  /** @items.minLength 1 */
+  choices?: string[];
+}
+
 export interface ProductVariant {
   id: number;
   productId: number;
@@ -558,6 +584,8 @@ export interface Product {
   preOrder: boolean;
   /** @nullable */
   preOrderNotice?: string | null;
+  /** @nullable */
+  customizationOptions?: CustomizationOption[] | null;
   /** @nullable */
   shopifyProductId?: string | null;
   shopifySynced?: boolean;
@@ -609,6 +637,7 @@ export interface ProductInput {
   channel?: ProductInputChannel;
   preOrder?: boolean;
   preOrderNotice?: string;
+  customizationOptions?: CustomizationOption[];
   variants?: VariantInput[];
   images?: ImageInput[];
   categoryIds?: number[];
@@ -640,6 +669,7 @@ export interface ProductUpdate {
   channel?: ProductUpdateChannel;
   preOrder?: boolean;
   preOrderNotice?: string;
+  customizationOptions?: CustomizationOption[];
   variants?: VariantInput[];
   images?: ImageInput[];
   categoryIds?: number[];

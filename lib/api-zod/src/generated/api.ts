@@ -912,6 +912,13 @@ export const GetStoreDashboardResponse = zod.object({
 /**
  * @summary List all products for the store
  */
+
+
+export const listAdminProductsResponseCustomizationOptionsItemMaxLengthMax = 200;
+
+
+
+
 export const ListAdminProductsResponseItem = zod.object({
   "id": zod.number(),
   "storeId": zod.number(),
@@ -923,6 +930,16 @@ export const ListAdminProductsResponseItem = zod.object({
   "channel": zod.enum(['all', 'b2b', 'b2c']),
   "preOrder": zod.boolean(),
   "preOrderNotice": zod.string().nullish(),
+  "customizationOptions": zod.array(zod.object({
+  "id": zod.string().min(1),
+  "type": zod.enum(['text', 'select']),
+  "label": zod.string().min(1),
+  "helpText": zod.string().optional(),
+  "required": zod.boolean(),
+  "defaultValue": zod.string().optional(),
+  "maxLength": zod.number().min(1).max(listAdminProductsResponseCustomizationOptionsItemMaxLengthMax).optional(),
+  "choices": zod.array(zod.string().min(1)).optional()
+})).nullish(),
   "shopifyProductId": zod.string().nullish(),
   "shopifySynced": zod.boolean().optional(),
   "variants": zod.array(zod.object({
@@ -950,6 +967,13 @@ export const ListAdminProductsResponse = zod.array(ListAdminProductsResponseItem
 /**
  * @summary Create a product
  */
+
+
+export const createProductBodyCustomizationOptionsItemMaxLengthMax = 200;
+
+
+
+
 export const CreateProductBody = zod.object({
   "name": zod.string(),
   "description": zod.string().optional(),
@@ -959,6 +983,16 @@ export const CreateProductBody = zod.object({
   "channel": zod.enum(['all', 'b2b', 'b2c']).optional(),
   "preOrder": zod.boolean().optional(),
   "preOrderNotice": zod.string().optional(),
+  "customizationOptions": zod.array(zod.object({
+  "id": zod.string().min(1),
+  "type": zod.enum(['text', 'select']),
+  "label": zod.string().min(1),
+  "helpText": zod.string().optional(),
+  "required": zod.boolean(),
+  "defaultValue": zod.string().optional(),
+  "maxLength": zod.number().min(1).max(createProductBodyCustomizationOptionsItemMaxLengthMax).optional(),
+  "choices": zod.array(zod.string().min(1)).optional()
+})).optional(),
   "variants": zod.array(zod.object({
   "id": zod.number().optional(),
   "color": zod.string().optional(),
@@ -976,6 +1010,13 @@ export const CreateProductBody = zod.object({
   "categoryIds": zod.array(zod.number()).optional()
 })
 
+
+
+export const createProductResponseCustomizationOptionsItemMaxLengthMax = 200;
+
+
+
+
 export const CreateProductResponse = zod.object({
   "id": zod.number(),
   "storeId": zod.number(),
@@ -987,6 +1028,16 @@ export const CreateProductResponse = zod.object({
   "channel": zod.enum(['all', 'b2b', 'b2c']),
   "preOrder": zod.boolean(),
   "preOrderNotice": zod.string().nullish(),
+  "customizationOptions": zod.array(zod.object({
+  "id": zod.string().min(1),
+  "type": zod.enum(['text', 'select']),
+  "label": zod.string().min(1),
+  "helpText": zod.string().optional(),
+  "required": zod.boolean(),
+  "defaultValue": zod.string().optional(),
+  "maxLength": zod.number().min(1).max(createProductResponseCustomizationOptionsItemMaxLengthMax).optional(),
+  "choices": zod.array(zod.string().min(1)).optional()
+})).nullish(),
   "shopifyProductId": zod.string().nullish(),
   "shopifySynced": zod.boolean().optional(),
   "variants": zod.array(zod.object({
@@ -1017,6 +1068,13 @@ export const GetAdminProductParams = zod.object({
   "productId": zod.coerce.string()
 })
 
+
+
+export const getAdminProductResponseCustomizationOptionsItemMaxLengthMax = 200;
+
+
+
+
 export const GetAdminProductResponse = zod.object({
   "id": zod.number(),
   "storeId": zod.number(),
@@ -1028,6 +1086,16 @@ export const GetAdminProductResponse = zod.object({
   "channel": zod.enum(['all', 'b2b', 'b2c']),
   "preOrder": zod.boolean(),
   "preOrderNotice": zod.string().nullish(),
+  "customizationOptions": zod.array(zod.object({
+  "id": zod.string().min(1),
+  "type": zod.enum(['text', 'select']),
+  "label": zod.string().min(1),
+  "helpText": zod.string().optional(),
+  "required": zod.boolean(),
+  "defaultValue": zod.string().optional(),
+  "maxLength": zod.number().min(1).max(getAdminProductResponseCustomizationOptionsItemMaxLengthMax).optional(),
+  "choices": zod.array(zod.string().min(1)).optional()
+})).nullish(),
   "shopifyProductId": zod.string().nullish(),
   "shopifySynced": zod.boolean().optional(),
   "variants": zod.array(zod.object({
@@ -1058,6 +1126,13 @@ export const UpdateProductParams = zod.object({
   "productId": zod.coerce.string()
 })
 
+
+
+export const updateProductBodyCustomizationOptionsItemMaxLengthMax = 200;
+
+
+
+
 export const UpdateProductBody = zod.object({
   "name": zod.string().optional(),
   "description": zod.string().optional(),
@@ -1067,6 +1142,16 @@ export const UpdateProductBody = zod.object({
   "channel": zod.enum(['all', 'b2b', 'b2c']).optional(),
   "preOrder": zod.boolean().optional(),
   "preOrderNotice": zod.string().optional(),
+  "customizationOptions": zod.array(zod.object({
+  "id": zod.string().min(1),
+  "type": zod.enum(['text', 'select']),
+  "label": zod.string().min(1),
+  "helpText": zod.string().optional(),
+  "required": zod.boolean(),
+  "defaultValue": zod.string().optional(),
+  "maxLength": zod.number().min(1).max(updateProductBodyCustomizationOptionsItemMaxLengthMax).optional(),
+  "choices": zod.array(zod.string().min(1)).optional()
+})).optional(),
   "variants": zod.array(zod.object({
   "id": zod.number().optional(),
   "color": zod.string().optional(),
@@ -1084,6 +1169,13 @@ export const UpdateProductBody = zod.object({
   "categoryIds": zod.array(zod.number()).optional()
 })
 
+
+
+export const updateProductResponseCustomizationOptionsItemMaxLengthMax = 200;
+
+
+
+
 export const UpdateProductResponse = zod.object({
   "id": zod.number(),
   "storeId": zod.number(),
@@ -1095,6 +1187,16 @@ export const UpdateProductResponse = zod.object({
   "channel": zod.enum(['all', 'b2b', 'b2c']),
   "preOrder": zod.boolean(),
   "preOrderNotice": zod.string().nullish(),
+  "customizationOptions": zod.array(zod.object({
+  "id": zod.string().min(1),
+  "type": zod.enum(['text', 'select']),
+  "label": zod.string().min(1),
+  "helpText": zod.string().optional(),
+  "required": zod.boolean(),
+  "defaultValue": zod.string().optional(),
+  "maxLength": zod.number().min(1).max(updateProductResponseCustomizationOptionsItemMaxLengthMax).optional(),
+  "choices": zod.array(zod.string().min(1)).optional()
+})).nullish(),
   "shopifyProductId": zod.string().nullish(),
   "shopifySynced": zod.boolean().optional(),
   "variants": zod.array(zod.object({
@@ -2074,6 +2176,13 @@ export const ListStorefrontProductsParams = zod.object({
   "storeSlug": zod.coerce.string()
 })
 
+
+
+export const listStorefrontProductsResponseCustomizationOptionsItemMaxLengthMax = 200;
+
+
+
+
 export const ListStorefrontProductsResponseItem = zod.object({
   "id": zod.number(),
   "storeId": zod.number(),
@@ -2085,6 +2194,16 @@ export const ListStorefrontProductsResponseItem = zod.object({
   "channel": zod.enum(['all', 'b2b', 'b2c']),
   "preOrder": zod.boolean(),
   "preOrderNotice": zod.string().nullish(),
+  "customizationOptions": zod.array(zod.object({
+  "id": zod.string().min(1),
+  "type": zod.enum(['text', 'select']),
+  "label": zod.string().min(1),
+  "helpText": zod.string().optional(),
+  "required": zod.boolean(),
+  "defaultValue": zod.string().optional(),
+  "maxLength": zod.number().min(1).max(listStorefrontProductsResponseCustomizationOptionsItemMaxLengthMax).optional(),
+  "choices": zod.array(zod.string().min(1)).optional()
+})).nullish(),
   "shopifyProductId": zod.string().nullish(),
   "shopifySynced": zod.boolean().optional(),
   "variants": zod.array(zod.object({
@@ -2117,6 +2236,13 @@ export const GetStorefrontProductParams = zod.object({
   "productId": zod.coerce.string()
 })
 
+
+
+export const getStorefrontProductResponseCustomizationOptionsItemMaxLengthMax = 200;
+
+
+
+
 export const GetStorefrontProductResponse = zod.object({
   "id": zod.number(),
   "storeId": zod.number(),
@@ -2128,6 +2254,16 @@ export const GetStorefrontProductResponse = zod.object({
   "channel": zod.enum(['all', 'b2b', 'b2c']),
   "preOrder": zod.boolean(),
   "preOrderNotice": zod.string().nullish(),
+  "customizationOptions": zod.array(zod.object({
+  "id": zod.string().min(1),
+  "type": zod.enum(['text', 'select']),
+  "label": zod.string().min(1),
+  "helpText": zod.string().optional(),
+  "required": zod.boolean(),
+  "defaultValue": zod.string().optional(),
+  "maxLength": zod.number().min(1).max(getStorefrontProductResponseCustomizationOptionsItemMaxLengthMax).optional(),
+  "choices": zod.array(zod.string().min(1)).optional()
+})).nullish(),
   "shopifyProductId": zod.string().nullish(),
   "shopifySynced": zod.boolean().optional(),
   "variants": zod.array(zod.object({

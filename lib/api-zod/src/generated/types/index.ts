@@ -25,6 +25,8 @@ export * from './category';
 export * from './categoryInput';
 export * from './categoryUpdate';
 export * from './clientProductAccess';
+export * from './customizationOption';
+export * from './customizationOptionType';
 export * from './disconnectShopifyOAuth200';
 export * from './discoveryTilesConfig';
 export * from './discoveryTilesUpdate';

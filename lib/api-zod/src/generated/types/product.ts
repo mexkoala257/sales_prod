@@ -5,6 +5,7 @@
  * Multi-Brand Shopify E-Commerce & B2B Wholesale Portal API
  * OpenAPI spec version: 0.1.0
  */
+import type { CustomizationOption } from './customizationOption';
 import type { ProductChannel } from './productChannel';
 import type { ProductImage } from './productImage';
 import type { ProductStatus } from './productStatus';
@@ -24,6 +25,8 @@ export interface Product {
   preOrder: boolean;
   /** @nullable */
   preOrderNotice?: string | null;
+  /** @nullable */
+  customizationOptions?: CustomizationOption[] | null;
   /** @nullable */
   shopifyProductId?: string | null;
   shopifySynced?: boolean;

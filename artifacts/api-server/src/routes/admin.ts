@@ -12,8 +12,9 @@ import {
   ordersTable,
   orderItemsTable,
   storesTable,
+  type ProductCustomizationOption,
 } from "@workspace/db";
-import { eq, and, inArray, sql } from "drizzle-orm";
+import { eq, and, asc, inArray, sql } from "drizzle-orm";
 import { requireStoreAdmin } from "../middlewares/auth";
 import type { JwtPayload } from "../middlewares/auth";
 import {
@@ -39,6 +40,50 @@ const router: IRouter = Router();
 
 function getStoreId(req: any): number {
   return (req.user as JwtPayload).storeId!;
+}
+
+function validateProductAuthoringInput(input: {
+  variants?: Array<{ sku: string; inventory: number; price?: number }>;
+  customizationOptions?: ProductCustomizationOption[];
+}): string | null {
+  if (input.variants) {
+    const seenSkus = new Set<string>();
+    for (const variant of input.variants) {
+      const sku = variant.sku?.trim().toLowerCase();
+      if (!sku) return "Every variant needs a SKU.";
+      if (seenSkus.has(sku)) return "Variant SKUs must be unique within a product.";
+      if (!Number.isInteger(variant.inventory) || variant.inventory < 0) {
+        return "Variant inventory must be a whole number of zero or more.";
+      }
+      if (variant.price !== undefined && (!Number.isFinite(variant.price) || variant.price < 0)) {
+        return "Variant prices cannot be negative.";
+      }
+      seenSkus.add(sku);
+    }
+  }
+
+  if (input.customizationOptions) {
+    const seenIds = new Set<string>();
+    for (const option of input.customizationOptions) {
+      if (!option.id?.trim() || !option.label?.trim()) {
+        return "Every customization field needs an identifier and label.";
+      }
+      if (seenIds.has(option.id)) return "Customization field identifiers must be unique.";
+      seenIds.add(option.id);
+      if (option.type === "text" && option.defaultValue && option.maxLength && option.defaultValue.length > option.maxLength) {
+        return `The default value for ${option.label} is longer than its allowed length.`;
+      }
+      if (option.type === "select") {
+        const choices = option.choices?.map((choice) => choice.trim()).filter(Boolean) ?? [];
+        if (choices.length === 0) return `Add at least one choice for ${option.label}.`;
+        if (option.defaultValue && !choices.includes(option.defaultValue)) {
+          return `The default value for ${option.label} must match one of its choices.`;
+        }
+      }
+    }
+  }
+
+  return null;
 }
 
 function storefrontDesignResponse(store: typeof storesTable.$inferSelect) {
@@ -93,7 +138,9 @@ async function buildProductResponse(storeId: number, productId: number) {
   if (!product) return null;
 
   const variants = await db.select().from(productVariantsTable).where(eq(productVariantsTable.productId, productId));
-  const images = await db.select().from(productImagesTable).where(eq(productImagesTable.productId, productId));
+  const images = await db.select().from(productImagesTable)
+    .where(eq(productImagesTable.productId, productId))
+    .orderBy(asc(productImagesTable.displayOrder));
   const categoryRows = await db.select().from(productCategoriesTable).where(eq(productCategoriesTable.productId, productId));
 
   return {
@@ -123,7 +170,9 @@ router.get("/admin/products", requireStoreAdmin, async (req, res): Promise<void>
   const result = await Promise.all(
     filtered.map(async (p) => {
       const variants = await db.select().from(productVariantsTable).where(eq(productVariantsTable.productId, p.id));
-      const images = await db.select().from(productImagesTable).where(eq(productImagesTable.productId, p.id));
+      const images = await db.select().from(productImagesTable)
+        .where(eq(productImagesTable.productId, p.id))
+        .orderBy(asc(productImagesTable.displayOrder));
       const categoryRows = await db.select().from(productCategoriesTable).where(eq(productCategoriesTable.productId, p.id));
       return {
         ...p,
@@ -143,6 +192,11 @@ router.post("/admin/products", requireStoreAdmin, async (req, res): Promise<void
   const storeId = getStoreId(req);
   const parsed = CreateProductBody.safeParse(req.body);
   if (!parsed.success) { res.status(400).json({ error: parsed.error.message }); return; }
+  const validationError = validateProductAuthoringInput(parsed.data as {
+    variants?: Array<{ sku: string; inventory: number; price?: number }>;
+    customizationOptions?: ProductCustomizationOption[];
+  });
+  if (validationError) { res.status(400).json({ error: validationError }); return; }
 
   const { variants = [], images = [], categoryIds = [], ...productData } = parsed.data as any;
 
@@ -189,45 +243,64 @@ router.patch("/admin/products/:productId", requireStoreAdmin, async (req, res): 
   const id = parseInt(req.params.productId as string, 10);
   const parsed = UpdateProductBody.safeParse(req.body);
   if (!parsed.success) { res.status(400).json({ error: parsed.error.message }); return; }
+  const validationError = validateProductAuthoringInput(parsed.data as {
+    variants?: Array<{ sku: string; inventory: number; price?: number }>;
+    customizationOptions?: ProductCustomizationOption[];
+  });
+  if (validationError) { res.status(400).json({ error: validationError }); return; }
 
   const { variants, images, categoryIds, ...productData } = parsed.data as any;
 
-  await db.update(productsTable).set(productData).where(and(eq(productsTable.id, id), eq(productsTable.storeId, storeId)));
+  const updated = await db.transaction(async (tx) => {
+    const [ownedProduct] = await tx
+      .select({ id: productsTable.id })
+      .from(productsTable)
+      .where(and(eq(productsTable.id, id), eq(productsTable.storeId, storeId)));
+    if (!ownedProduct) return false;
 
-  if (variants !== undefined) {
-    const existingVariants = await db.select().from(productVariantsTable).where(eq(productVariantsTable.productId, id));
-    const existingById = new Map(existingVariants.map((variant) => [variant.id, variant]));
-    await db.delete(productVariantsTable).where(eq(productVariantsTable.productId, id));
-    if (variants.length > 0) {
-      await db.insert(productVariantsTable).values(variants.map(({ id: variantId, ...variant }: any) => ({
-        ...variant,
-        productId: id,
-        ...(variantId && existingById.get(variantId)?.shopifyVariantId
-          ? { shopifyVariantId: existingById.get(variantId)!.shopifyVariantId }
-          : {}),
-      })));
+    if (Object.keys(productData).length > 0) {
+      await tx.update(productsTable).set(productData).where(eq(productsTable.id, id));
     }
-  }
-  if (images !== undefined) {
-    const existingImages = await db.select().from(productImagesTable).where(eq(productImagesTable.productId, id));
-    const existingImageById = new Map(existingImages.map((image) => [image.id, image]));
-    await db.delete(productImagesTable).where(eq(productImagesTable.productId, id));
-    if (images.length > 0) {
-      await db.insert(productImagesTable).values(images.map(({ id: imageId, shopifyMediaId: _shopifyMediaId, ...img }: any) => ({
-        ...img,
-        productId: id,
-        ...(imageId && existingImageById.get(imageId)?.shopifyMediaId
-          ? { shopifyMediaId: existingImageById.get(imageId)!.shopifyMediaId }
-          : {}),
-      })));
+
+    if (variants !== undefined) {
+      const existingVariants = await tx.select().from(productVariantsTable).where(eq(productVariantsTable.productId, id));
+      const existingById = new Map(existingVariants.map((variant) => [variant.id, variant]));
+      await tx.delete(productVariantsTable).where(eq(productVariantsTable.productId, id));
+      if (variants.length > 0) {
+        await tx.insert(productVariantsTable).values(variants.map(({ id: variantId, ...variant }: any) => ({
+          ...variant,
+          productId: id,
+          ...(variantId && existingById.get(variantId)?.shopifyVariantId
+            ? { shopifyVariantId: existingById.get(variantId)!.shopifyVariantId }
+            : {}),
+        })));
+      }
     }
-  }
-  if (categoryIds !== undefined) {
-    await db.delete(productCategoriesTable).where(eq(productCategoriesTable.productId, id));
-    if (categoryIds.length > 0) {
-      await db.insert(productCategoriesTable).values(categoryIds.map((cId: number) => ({ productId: id, categoryId: cId })));
+    if (images !== undefined) {
+      const existingImages = await tx.select().from(productImagesTable).where(eq(productImagesTable.productId, id));
+      const existingImageById = new Map(existingImages.map((image) => [image.id, image]));
+      await tx.delete(productImagesTable).where(eq(productImagesTable.productId, id));
+      if (images.length > 0) {
+        await tx.insert(productImagesTable).values(images.map(({ id: imageId, shopifyMediaId: _shopifyMediaId, ...img }: any) => ({
+          ...img,
+          productId: id,
+          ...(imageId && existingImageById.get(imageId)?.shopifyMediaId
+            ? { shopifyMediaId: existingImageById.get(imageId)!.shopifyMediaId }
+            : {}),
+        })));
+      }
     }
-  }
+    if (categoryIds !== undefined) {
+      await tx.delete(productCategoriesTable).where(eq(productCategoriesTable.productId, id));
+      if (categoryIds.length > 0) {
+        await tx.insert(productCategoriesTable).values(categoryIds.map((cId: number) => ({ productId: id, categoryId: cId })));
+      }
+    }
+
+    return true;
+  });
+
+  if (!updated) { res.status(404).json({ error: "Product not found" }); return; }
 
   const full = await buildProductResponse(storeId, id);
   if (!full) { res.status(404).json({ error: "Product not found" }); return; }

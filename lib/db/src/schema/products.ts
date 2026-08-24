@@ -1,7 +1,18 @@
-import { pgTable, text, serial, boolean, timestamp, integer, numeric, primaryKey, uniqueIndex } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, boolean, timestamp, integer, numeric, jsonb, primaryKey, uniqueIndex } from "drizzle-orm/pg-core";
 import { isNotNull } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
+
+export interface ProductCustomizationOption {
+  id: string;
+  type: "text" | "select";
+  label: string;
+  helpText?: string;
+  required: boolean;
+  defaultValue?: string;
+  maxLength?: number;
+  choices?: string[];
+}
 
 export const productsTable = pgTable("products", {
   id: serial("id").primaryKey(),
@@ -14,6 +25,7 @@ export const productsTable = pgTable("products", {
   channel: text("channel").notNull().default("all"), // 'all' | 'b2b' | 'b2c'
   preOrder: boolean("pre_order").notNull().default(false),
   preOrderNotice: text("pre_order_notice"),
+  customizationOptions: jsonb("customization_options").$type<ProductCustomizationOption[] | null>(),
   shopifyProductId: text("shopify_product_id"),
   shopifySynced: boolean("shopify_synced").notNull().default(false),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),

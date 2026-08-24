@@ -24,7 +24,7 @@ import {
   b2bClientsTable,
   storesTable,
 } from "@workspace/db";
-import { eq, and, isNotNull, inArray, sql } from "drizzle-orm";
+import { eq, and, asc, isNotNull, inArray, sql } from "drizzle-orm";
 import { getSetting, upsertSettings } from "./settings";
 import { logger } from "./logger";
 
@@ -855,7 +855,9 @@ async function pushProductToShopifyUnlocked(storeId: number, productId: number):
 
   const [variants, images] = await Promise.all([
     db.select().from(productVariantsTable).where(eq(productVariantsTable.productId, productId)),
-    db.select().from(productImagesTable).where(eq(productImagesTable.productId, productId)),
+    db.select().from(productImagesTable)
+      .where(eq(productImagesTable.productId, productId))
+      .orderBy(asc(productImagesTable.displayOrder)),
   ]);
   // Earlier builds exposed a simulated "sync" control which marked products
   // as synced without receiving a Shopify id. That impossible combination is

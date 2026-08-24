@@ -1762,6 +1762,10 @@ components:
           type: boolean
         preOrderNotice:
           type: ["string", "null"]
+        customizationOptions:
+          type: ["array", "null"]
+          items:
+            $ref: "#/components/schemas/CustomizationOption"
         shopifyProductId:
           type: ["string", "null"]
         shopifySynced:
@@ -1837,6 +1841,10 @@ components:
           type: boolean
         preOrderNotice:
           type: string
+        customizationOptions:
+          type: array
+          items:
+            $ref: "#/components/schemas/CustomizationOption"
         variants:
           type: array
           items:
@@ -1871,6 +1879,10 @@ components:
           type: boolean
         preOrderNotice:
           type: string
+        customizationOptions:
+          type: array
+          items:
+            $ref: "#/components/schemas/CustomizationOption"
         variants:
           type: array
           items:
@@ -1913,6 +1925,35 @@ components:
           type: string
         displayOrder:
           type: number
+
+    CustomizationOption:
+      type: object
+      required: [id, type, label, required]
+      properties:
+        id:
+          type: string
+          minLength: 1
+        type:
+          type: string
+          enum: [text, select]
+        label:
+          type: string
+          minLength: 1
+        helpText:
+          type: string
+        required:
+          type: boolean
+        defaultValue:
+          type: string
+        maxLength:
+          type: number
+          minimum: 1
+          maximum: 200
+        choices:
+          type: array
+          items:
+            type: string
+            minLength: 1
 
     ShopifySyncResult:
       type: object

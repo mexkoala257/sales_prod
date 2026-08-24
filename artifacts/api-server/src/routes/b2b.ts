@@ -11,7 +11,7 @@ import {
   orderItemsTable,
   storesTable,
 } from "@workspace/db";
-import { eq, and, inArray, or } from "drizzle-orm";
+import { eq, and, asc, inArray, or } from "drizzle-orm";
 import { requireB2BClient } from "../middlewares/auth";
 import type { JwtPayload } from "../middlewares/auth";
 import { CreateB2BOrderBody } from "@workspace/api-zod";
@@ -67,7 +67,9 @@ async function buildCatalogProduct(clientId: number, product: any) {
   const wholesalePrice = price * (1 - discountPercent / 100);
 
   const variants = await db.select().from(productVariantsTable).where(eq(productVariantsTable.productId, product.id));
-  const images = await db.select().from(productImagesTable).where(eq(productImagesTable.productId, product.id));
+  const images = await db.select().from(productImagesTable)
+    .where(eq(productImagesTable.productId, product.id))
+    .orderBy(asc(productImagesTable.displayOrder));
 
   return {
     id: product.id,

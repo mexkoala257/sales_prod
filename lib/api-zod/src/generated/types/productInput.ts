@@ -5,6 +5,7 @@
  * Multi-Brand Shopify E-Commerce & B2B Wholesale Portal API
  * OpenAPI spec version: 0.1.0
  */
+import type { CustomizationOption } from './customizationOption';
 import type { ImageInput } from './imageInput';
 import type { ProductInputChannel } from './productInputChannel';
 import type { ProductInputStatus } from './productInputStatus';
@@ -19,6 +20,7 @@ export interface ProductInput {
   channel?: ProductInputChannel;
   preOrder?: boolean;
   preOrderNotice?: string;
+  customizationOptions?: CustomizationOption[];
   variants?: VariantInput[];
   images?: ImageInput[];
   categoryIds?: number[];

@@ -10,7 +10,7 @@ import {
   ordersTable,
   orderItemsTable,
 } from "@workspace/db";
-import { eq, and, sql } from "drizzle-orm";
+import { eq, and, asc, sql } from "drizzle-orm";
 import { CreateB2COrderBody } from "@workspace/api-zod";
 import { getSetting } from "../lib/settings";
 
@@ -102,7 +102,9 @@ router.get("/storefront/:storeSlug/config", requireStorefrontFeature, async (req
 // ── Products ──────────────────────────────────────────────────────
 async function buildPublicProduct(p: any) {
   const variants = await db.select().from(productVariantsTable).where(eq(productVariantsTable.productId, p.id));
-  const images = await db.select().from(productImagesTable).where(eq(productImagesTable.productId, p.id));
+  const images = await db.select().from(productImagesTable)
+    .where(eq(productImagesTable.productId, p.id))
+    .orderBy(asc(productImagesTable.displayOrder));
   const categoryRows = await db.select().from(productCategoriesTable).where(eq(productCategoriesTable.productId, p.id));
   return {
     ...p,
