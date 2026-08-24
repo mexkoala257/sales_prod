@@ -11,6 +11,7 @@ import {
 import { useState, useMemo } from 'react';
 import { useLocation } from 'wouter';
 import { ImageIcon, X, Paperclip, FileImage, Check } from 'lucide-react';
+import { AuthenticatedArtworkPreview } from './AuthenticatedArtworkPreview';
 
 export default function B2BMatrix() {
   const { data: catalog, isLoading } = useGetB2BMatrix();
@@ -146,7 +147,13 @@ export default function B2BMatrix() {
                         )}
                         <div className="aspect-square bg-zinc-100 flex items-center justify-center p-3 overflow-hidden">
                           {art.fileType?.includes('image') || art.url?.match(/\.(png|jpe?g|gif|svg|webp)$/i) ? (
-                            <img src={art.url} alt={art.name} className="max-w-full max-h-full object-contain" />
+                            <AuthenticatedArtworkPreview
+                              url={art.url}
+                              name={art.name}
+                              fileType={art.fileType}
+                              imageClassName="max-w-full max-h-full object-contain"
+                              fallbackClassName="w-10 h-10 text-zinc-300"
+                            />
                           ) : (
                             <FileImage className="w-10 h-10 text-zinc-300" />
                           )}
@@ -259,10 +266,12 @@ export default function B2BMatrix() {
                                 <div className="w-8 h-8 border border-zinc-200 bg-zinc-50 flex items-center justify-center shrink-0 overflow-hidden">
                                   {selectedArtwork.fileType?.includes('image') ||
                                   selectedArtwork.url?.match(/\.(png|jpe?g|gif|svg|webp)$/i) ? (
-                                    <img
-                                      src={selectedArtwork.url}
-                                      alt={selectedArtwork.name}
-                                      className="w-full h-full object-cover"
+                                    <AuthenticatedArtworkPreview
+                                      url={selectedArtwork.url}
+                                      name={selectedArtwork.name}
+                                      fileType={selectedArtwork.fileType}
+                                      imageClassName="w-full h-full object-cover"
+                                      fallbackClassName="w-4 h-4 text-zinc-300"
                                     />
                                   ) : (
                                     <FileImage className="w-4 h-4 text-zinc-300" />
