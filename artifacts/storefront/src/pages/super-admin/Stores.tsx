@@ -10,6 +10,14 @@ export default function SuperAdminStores() {
   const deleteStore = useDeleteStore();
   const queryClient = useQueryClient();
 
+  const storefrontUrl = (store: { slug: string; customDomain?: string | null }) => {
+    if (store.customDomain) {
+      const domain = store.customDomain.replace(/^https?:\/\//, '').replace(/\/+$/, '');
+      return `https://${domain}`;
+    }
+    return `/store/${encodeURIComponent(store.slug)}`;
+  };
+
   const handleDelete = (id: string) => {
     if (confirm('Are you absolutely sure you want to delete this store? This cannot be undone.')) {
       deleteStore.mutate({ storeId: id }, {
@@ -80,9 +88,9 @@ export default function SuperAdminStores() {
                 </TableCell>
                 <TableCell className="text-right">
                   <div className="flex justify-end gap-2">
-                    <Link href={`/store/${store.slug}`} target="_blank" className="text-muted-foreground hover:text-foreground" title="View storefront">
+                    <a href={storefrontUrl(store)} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground" title="View storefront">
                       <ExternalLink className="w-4 h-4" />
-                    </Link>
+                    </a>
                     <Link href={`/super-admin/stores/${store.id}/admins`} className="text-muted-foreground hover:text-foreground" title="Manage admins">
                       <Users className="w-4 h-4" />
                     </Link>
