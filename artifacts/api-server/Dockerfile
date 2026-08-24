@@ -74,7 +74,9 @@ COPY --from=builder /api-deploy/node_modules ./node_modules
 # Built bundle (dist/ is in .gitignore so pnpm deploy skips it — copy separately)
 COPY --from=builder /workspace/artifacts/api-server/dist ./dist
 
-RUN chown -R appuser:appgroup /app
+# Docker initializes the named uploads volume from this writable directory on
+# first use. Files written here remain on the VPS across API container rebuilds.
+RUN mkdir -p /app/uploads && chown -R appuser:appgroup /app
 USER appuser
 
 ENV NODE_ENV=production

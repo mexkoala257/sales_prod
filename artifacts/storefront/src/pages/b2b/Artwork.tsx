@@ -2,8 +2,42 @@ import { useListB2BArtwork, useDeleteB2BArtwork, getListB2BArtworkQueryKey } fro
 import { Button, Card, CardContent } from '@/components/ui';
 import { Trash2, UploadCloud, FileImage } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
-import { useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { customFetch } from '@workspace/api-client-react';
+
+function ArtworkPreview({ url, name, fileType }: { url: string; name: string; fileType: string }) {
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const isImage = fileType.startsWith('image/');
+
+  useEffect(() => {
+    if (!isImage) return;
+
+    let active = true;
+    let objectUrl: string | null = null;
+    const controller = new AbortController();
+
+    void customFetch<Blob>(url, { responseType: 'blob', signal: controller.signal })
+      .then((file) => {
+        objectUrl = URL.createObjectURL(file);
+        if (active) setPreviewUrl(objectUrl);
+      })
+      .catch(() => {
+        if (active) setPreviewUrl(null);
+      });
+
+    return () => {
+      active = false;
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [isImage, url]);
+
+  if (!isImage || !previewUrl) {
+    return <FileImage className="w-12 h-12 text-zinc-300" />;
+  }
+
+  return <img src={previewUrl} alt={name} className="max-w-full max-h-full object-contain" />;
+}
 
 export default function B2BArtwork() {
   const { data: artworks, isLoading } = useListB2BArtwork();
@@ -11,6 +45,7 @@ export default function B2BArtwork() {
   const queryClient = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   const handleDelete = (id: string) => {
     if (confirm('Delete this artwork file?')) {
@@ -26,31 +61,45 @@ export default function B2BArtwork() {
 
     try {
       setUploading(true);
-      // 1. Get presigned URL (assuming endpoint exists based on brief)
+      setUploadError(null);
+      const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/svg+xml", "application/pdf"];
+      if (!allowedTypes.includes(file.type)) {
+        throw new Error("Choose a JPEG, PNG, WebP, SVG, or PDF file.");
+      }
+      if (file.size > 20 * 1024 * 1024) {
+        throw new Error("Artwork files must be 20 MB or smaller.");
+      }
+
       const reqRes = await customFetch<{uploadURL: string, objectPath: string}>('/api/storage/uploads/request-url', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: file.name, size: file.size, contentType: file.type })
       });
 
-      // 2. Put file to S3
-      await fetch(reqRes.uploadURL, {
+      const upload = await fetch(reqRes.uploadURL, {
         method: 'PUT',
         body: file,
         headers: { 'Content-Type': file.type }
       });
+      if (!upload.ok) {
+        const body = await upload.json().catch(() => null) as { error?: string } | null;
+        throw new Error(body?.error || `Could not upload ${file.name}.`);
+      }
 
-      // 3. Register in DB
       await customFetch('/api/b2b/artwork', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ objectPath: reqRes.objectPath, name: file.name, fileType: file.type })
+        body: JSON.stringify({
+          objectPath: reqRes.objectPath,
+          name: file.name,
+          fileType: file.type,
+          fileSizeBytes: file.size,
+        })
       });
 
       queryClient.invalidateQueries({ queryKey: getListB2BArtworkQueryKey() });
     } catch (err) {
-      console.error(err);
-      alert('Upload failed');
+      setUploadError(err instanceof Error ? err.message : 'Upload failed. Please try again.');
     } finally {
       setUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -65,13 +114,14 @@ export default function B2BArtwork() {
           <p className="text-muted-foreground mt-1">Manage brand assets for custom production.</p>
         </div>
         <div>
-          <input type="file" ref={fileInputRef} className="hidden" accept=".png,.jpg,.jpeg,.svg" onChange={handleFileChange} />
+          <input type="file" ref={fileInputRef} className="hidden" accept=".png,.jpg,.jpeg,.webp,.svg,.pdf" onChange={handleFileChange} />
           <Button onClick={() => fileInputRef.current?.click()} disabled={uploading} className="rounded-none bg-zinc-900 text-white hover:bg-zinc-800">
             <UploadCloud className="w-4 h-4 mr-2" />
             {uploading ? 'Uploading...' : 'Upload Asset'}
           </Button>
         </div>
       </div>
+        {uploadError && <p className="text-sm text-destructive">{uploadError}</p>}
 
       {isLoading ? (
         <div className="animate-pulse">Loading artwork library...</div>
@@ -80,11 +130,7 @@ export default function B2BArtwork() {
           {artworks?.map(artwork => (
             <Card key={artwork.id} className="rounded-none group relative overflow-hidden">
               <div className="aspect-square bg-zinc-100 flex items-center justify-center p-4">
-                {artwork.fileType.includes('image') || artwork.url.match(/\.(jpeg|jpg|gif|png|svg)$/i) ? (
-                  <img src={artwork.url} alt={artwork.name} className="max-w-full max-h-full object-contain" />
-                ) : (
-                  <FileImage className="w-12 h-12 text-zinc-300" />
-                )}
+                <ArtworkPreview url={artwork.url} name={artwork.name} fileType={artwork.fileType} />
               </div>
               <div className="p-3 border-t bg-white">
                 <p className="text-xs font-medium truncate" title={artwork.name}>{artwork.name}</p>

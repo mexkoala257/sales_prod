@@ -13,9 +13,6 @@ version: "3.9"
 # Update after a git pull:
 #   docker compose build && docker compose up -d
 #
-# Note: B2B artwork uploads require the Replit runtime (sidecar auth).
-# That feature is disabled in this self-hosted configuration.
-
 services:
 
   # ── PostgreSQL ────────────────────────────────────────────────────────────
@@ -50,8 +47,13 @@ services:
       DATABASE_URL:  postgres://${POSTGRES_USER:-platform}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-platform}
       SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET is required — set it in .env}
       LOG_LEVEL:     ${LOG_LEVEL:-info}
+      # Persist product images and B2B artwork on the VPS via the named volume
+      # declared below. Do not remove this volume during routine deployments.
+      UPLOADS_DIR:   /app/uploads
     expose:
       - "8080"
+    volumes:
+      - uploads_data:/app/uploads
 
   # ── Web (React SPA + Nginx reverse proxy) ─────────────────────────────────
   web:
@@ -120,3 +122,4 @@ services:
 
 volumes:
   postgres_data:
+  uploads_data:

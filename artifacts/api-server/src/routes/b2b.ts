@@ -17,8 +17,10 @@ import type { JwtPayload } from "../middlewares/auth";
 import { CreateB2BOrderBody } from "@workspace/api-zod";
 import { getSetting } from "../lib/settings";
 import { pushOrderToShopify } from "../lib/shopify";
+import { ObjectNotFoundError, ObjectStorageService, UploadValidationError } from "../lib/objectStorage";
 
 const router: IRouter = Router();
+const objectStorageService = new ObjectStorageService();
 
 // ── Feature flag guard ────────────────────────────────────────────
 async function requireB2BFeature(_req: Request, res: Response, next: NextFunction): Promise<void> {
@@ -148,20 +150,54 @@ router.post("/b2b/artwork", requireB2BClient, async (req, res): Promise<void> =>
   const clientId = getClientId(req);
   const { objectPath, name, fileType, fileSizeBytes } = req.body;
 
-  if (!objectPath || !name || !fileType) {
+  if (
+    typeof objectPath !== "string" ||
+    !objectPath.startsWith("/objects/uploads/") ||
+    typeof name !== "string" ||
+    !name ||
+    typeof fileType !== "string" ||
+    !fileType
+  ) {
     res.status(400).json({ error: "objectPath, name, and fileType are required" });
     return;
   }
+  if (fileSizeBytes != null && (typeof fileSizeBytes !== "number" || fileSizeBytes <= 0 || fileSizeBytes > 20 * 1024 * 1024)) {
+    res.status(400).json({ error: "fileSizeBytes must be between 1 byte and 20 MB." });
+    return;
+  }
 
-  // Build serving URL from objectPath
-  const url = `/api/storage${objectPath}`;
+  try {
+    const object = await objectStorageService.assertObjectOwner({
+      objectPath,
+      ownerId: String(clientId),
+      ownerRole: "b2b_client",
+    });
+    if (object.metadata.contentType !== fileType.toLowerCase()) {
+      res.status(400).json({ error: "The registered file type does not match the uploaded file." });
+      return;
+    }
+    const storedFileSize = await objectStorageService.getObjectSize(object);
 
-  const [artwork] = await db
-    .insert(artworkTable)
-    .values({ b2bClientId: clientId, name, url, fileType, fileSizeBytes: fileSizeBytes ?? null })
-    .returning();
+    // Build a protected serving URL from the local VPS object path.
+    const url = `/api/storage${objectPath}`;
+    const [artwork] = await db
+      .insert(artworkTable)
+      .values({ b2bClientId: clientId, name, url, fileType, fileSizeBytes: storedFileSize })
+      .returning();
 
-  res.status(201).json({ ...artwork, uploadedAt: artwork.uploadedAt.toISOString() });
+    res.status(201).json({ ...artwork, uploadedAt: artwork.uploadedAt.toISOString() });
+  } catch (error) {
+    if (error instanceof UploadValidationError) {
+      res.status(error.statusCode).json({ error: error.message });
+      return;
+    }
+    if (error instanceof ObjectNotFoundError) {
+      res.status(404).json({ error: "The uploaded file was not found." });
+      return;
+    }
+    req.log.error({ err: error }, "Failed to register B2B artwork");
+    res.status(500).json({ error: "Failed to register artwork upload" });
+  }
 });
 
 router.delete("/b2b/artwork/:artworkId", requireB2BClient, async (req, res): Promise<void> => {

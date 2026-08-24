@@ -79,7 +79,10 @@ export default function AdminProductForm() {
         });
         const { uploadURL, objectPath } = request;
         const upload = await fetch(uploadURL, { method: 'PUT', headers: { 'Content-Type': file.type }, body: file });
-        if (!upload.ok) throw new Error(`Could not upload ${file.name}.`);
+        if (!upload.ok) {
+          const body = await upload.json().catch(() => null) as { error?: string } | null;
+          throw new Error(body?.error || `Could not upload ${file.name}.`);
+        }
         const finalize = await customFetch<{ publicUrl: string }>('/api/storage/product-images/finalize', {
           method: 'POST',
           body: JSON.stringify({ objectPath }),

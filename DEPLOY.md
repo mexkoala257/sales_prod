@@ -334,9 +334,23 @@ If webhooks can't reach your server (e.g. during local development), completed S
 | All portals (super admin, store admin, B2B, storefront) | ✅ | Full functionality |
 | Products, orders, categories, B2B accounts | ✅ | Full functionality |
 | Store branding & Shopify demo mode | ✅ | Full functionality |
-| B2B artwork uploads | ❌ | Requires Replit runtime |
+| Product image & B2B artwork uploads | ✅ | Stored in the persistent VPS Docker volume |
 
-**Why artwork uploads don't work on VPS:** The object storage implementation authenticates via Replit's local sidecar service (`http://127.0.0.1:1106`), which only exists inside the Replit environment. Artwork upload endpoints will return an error on self-hosted deployments; all other features work normally. Standard S3/GCS support is tracked as a future improvement.
+Uploaded product images and B2B artwork are stored in Docker's `uploads_data`
+volume on the VPS. Regular `docker compose build` and `docker compose up -d`
+commands keep that volume. Do not run `docker compose down --volumes` unless
+you have backed up both `uploads_data` and `postgres_data`.
+
+### Upload-storage cutover
+
+The VPS image starts with an empty `uploads_data` volume because the former
+Replit-sidecar upload implementation could not store files on a self-hosted
+server. New product images and artwork uploaded after this release are stored
+on the VPS automatically. If a prior deployment has image URLs that point to
+another host or an exported Replit object store, keep that host available or
+copy those original files into the VPS volume before switching their URLs; the
+application cannot retrieve remote files without their original storage
+credentials.
 
 ---
 
