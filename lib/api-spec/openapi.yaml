@@ -1375,6 +1375,151 @@ components:
         showFeatured:
           type: boolean
 
+    ServiceSiteHour:
+      type: object
+      additionalProperties: false
+      required: [days, hours]
+      properties:
+        days:
+          type: string
+          maxLength: 80
+        hours:
+          type: string
+          maxLength: 80
+        note:
+          type: ["string", "null"]
+          maxLength: 120
+
+    ServiceSiteItem:
+      type: object
+      additionalProperties: false
+      required: [id, title, description]
+      properties:
+        id:
+          type: string
+          maxLength: 60
+        title:
+          type: string
+          maxLength: 120
+        description:
+          type: string
+          maxLength: 600
+
+    ServiceSitePricingItem:
+      type: object
+      additionalProperties: false
+      required: [label]
+      properties:
+        label:
+          type: string
+          maxLength: 120
+        price:
+          type: ["string", "null"]
+          maxLength: 40
+
+    ServiceSitePricingGroup:
+      type: object
+      additionalProperties: false
+      required: [id, title, items]
+      properties:
+        id:
+          type: string
+          maxLength: 60
+        title:
+          type: string
+          maxLength: 120
+        note:
+          type: ["string", "null"]
+          maxLength: 160
+        items:
+          type: array
+          maxItems: 24
+          items:
+            $ref: "#/components/schemas/ServiceSitePricingItem"
+
+    ServiceSiteContent:
+      type: object
+      additionalProperties: false
+      properties:
+        addressLine1:
+          type: ["string", "null"]
+          maxLength: 160
+        addressLine2:
+          type: ["string", "null"]
+          maxLength: 160
+        phone:
+          type: ["string", "null"]
+          maxLength: 40
+        email:
+          type: ["string", "null"]
+          maxLength: 160
+        facebookUrl:
+          type: ["string", "null"]
+          maxLength: 300
+        instagramUrl:
+          type: ["string", "null"]
+          maxLength: 300
+        faviconUrl:
+          type: ["string", "null"]
+          maxLength: 300
+        hours:
+          type: array
+          maxItems: 10
+          items:
+            $ref: "#/components/schemas/ServiceSiteHour"
+        heroSecondaryCtaLabel:
+          type: ["string", "null"]
+          maxLength: 50
+        heroSecondaryCtaHref:
+          type: ["string", "null"]
+          maxLength: 300
+        aboutHeading:
+          type: ["string", "null"]
+          maxLength: 120
+        aboutName:
+          type: ["string", "null"]
+          maxLength: 120
+        aboutRole:
+          type: ["string", "null"]
+          maxLength: 120
+        aboutBio:
+          type: ["string", "null"]
+          maxLength: 2000
+        aboutImageUrl:
+          type: ["string", "null"]
+          maxLength: 500
+        servicesHeading:
+          type: ["string", "null"]
+          maxLength: 120
+        servicesCtaLabel:
+          type: ["string", "null"]
+          maxLength: 50
+        services:
+          type: array
+          maxItems: 24
+          items:
+            $ref: "#/components/schemas/ServiceSiteItem"
+        pricingHeading:
+          type: ["string", "null"]
+          maxLength: 120
+        pricingGroups:
+          type: array
+          maxItems: 12
+          items:
+            $ref: "#/components/schemas/ServiceSitePricingGroup"
+        bookingPageTitle:
+          type: ["string", "null"]
+          maxLength: 120
+        bookingPageSubtitle:
+          type: ["string", "null"]
+          maxLength: 300
+        bookingEmbedUrl:
+          type: ["string", "null"]
+          maxLength: 500
+        bookingNotice:
+          type: ["string", "null"]
+          maxLength: 300
+
     StorefrontDesign:
       type: object
       additionalProperties: false
@@ -1382,7 +1527,7 @@ components:
       properties:
         homepageLayout:
           type: string
-          enum: [editorial, lookbook, collection_grid]
+          enum: [editorial, lookbook, collection_grid, service_booking]
         homepageSections:
           $ref: "#/components/schemas/HomepageSections"
         heroEyebrow:
@@ -1405,6 +1550,12 @@ components:
           type: number
           minimum: 1
           maximum: 12
+        logoImageUrl:
+          type: ["string", "null"]
+        serviceSiteContent:
+          allOf:
+            - $ref: "#/components/schemas/ServiceSiteContent"
+          nullable: true
 
     StorefrontDesignUpdate:
       type: object
@@ -1412,7 +1563,7 @@ components:
       properties:
         homepageLayout:
           type: string
-          enum: [editorial, lookbook, collection_grid]
+          enum: [editorial, lookbook, collection_grid, service_booking]
         homepageSections:
           $ref: "#/components/schemas/HomepageSections"
         heroEyebrow:
@@ -1442,6 +1593,12 @@ components:
           type: number
           minimum: 1
           maximum: 12
+        logoImageUrl:
+          type: ["string", "null"]
+        serviceSiteContent:
+          allOf:
+            - $ref: "#/components/schemas/ServiceSiteContent"
+          nullable: true
 
     Store:
       type: object
@@ -1493,9 +1650,13 @@ components:
             $ref: "#/components/schemas/StorefrontDiscoveryTile"
         homepageLayout:
           type: string
-          enum: [editorial, lookbook, collection_grid]
+          enum: [editorial, lookbook, collection_grid, service_booking]
         homepageSections:
           $ref: "#/components/schemas/HomepageSections"
+        serviceSiteContent:
+          allOf:
+            - $ref: "#/components/schemas/ServiceSiteContent"
+          nullable: true
         buttonStyle:
           type: string
           enum: [square, rounded]
@@ -1571,9 +1732,13 @@ components:
             $ref: "#/components/schemas/StorefrontDiscoveryTile"
         homepageLayout:
           type: string
-          enum: [editorial, lookbook, collection_grid]
+          enum: [editorial, lookbook, collection_grid, service_booking]
         homepageSections:
           $ref: "#/components/schemas/HomepageSections"
+        serviceSiteContent:
+          allOf:
+            - $ref: "#/components/schemas/ServiceSiteContent"
+          nullable: true
         buttonStyle:
           type: string
           enum: [square, rounded]
@@ -1634,9 +1799,13 @@ components:
             $ref: "#/components/schemas/StorefrontDiscoveryTile"
         homepageLayout:
           type: string
-          enum: [editorial, lookbook, collection_grid]
+          enum: [editorial, lookbook, collection_grid, service_booking]
         homepageSections:
           $ref: "#/components/schemas/HomepageSections"
+        serviceSiteContent:
+          allOf:
+            - $ref: "#/components/schemas/ServiceSiteContent"
+          nullable: true
         buttonStyle:
           type: string
           enum: [square, rounded]
@@ -1701,9 +1870,13 @@ components:
             $ref: "#/components/schemas/StorefrontDiscoveryTile"
         homepageLayout:
           type: string
-          enum: [editorial, lookbook, collection_grid]
+          enum: [editorial, lookbook, collection_grid, service_booking]
         homepageSections:
           $ref: "#/components/schemas/HomepageSections"
+        serviceSiteContent:
+          allOf:
+            - $ref: "#/components/schemas/ServiceSiteContent"
+          nullable: true
         buttonStyle:
           type: string
           enum: [square, rounded]

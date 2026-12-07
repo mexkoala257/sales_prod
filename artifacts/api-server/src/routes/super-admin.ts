@@ -21,6 +21,7 @@ import { getAllSettings, upsertSettings, getSetting } from "../lib/settings";
 import nodemailer from "nodemailer";
 import type { JwtPayload } from "../middlewares/auth";
 import { validateDiscoveryTiles } from "../lib/discovery-tiles";
+import { validateServiceSiteContent } from "../lib/service-site";
 
 const router: IRouter = Router();
 
@@ -104,6 +105,8 @@ router.post("/super-admin/stores", requireSuperAdmin, async (req, res): Promise<
     return;
   }
   const discoveryTilesError = await validateDiscoveryTiles(parsed.data.discoveryTiles);
+  const serviceSiteError = validateServiceSiteContent(parsed.data.serviceSiteContent);
+  if (serviceSiteError) { res.status(400).json({ error: serviceSiteError }); return; }
   if (discoveryTilesError) { res.status(400).json({ error: discoveryTilesError }); return; }
   const [store] = await db.insert(storesTable).values(parsed.data).returning();
   res.status(201).json({ ...store, adminCount: 0, productCount: 0, orderCount: 0, totalRevenue: 0 });
@@ -136,6 +139,8 @@ router.patch("/super-admin/stores/:storeId", requireSuperAdmin, async (req, res)
     return;
   }
   const discoveryTilesError = await validateDiscoveryTiles(parsed.data.discoveryTiles, id);
+  const serviceSiteError = validateServiceSiteContent(parsed.data.serviceSiteContent);
+  if (serviceSiteError) { res.status(400).json({ error: serviceSiteError }); return; }
   if (discoveryTilesError) { res.status(400).json({ error: discoveryTilesError }); return; }
 
   const [store] = await db.update(storesTable).set(parsed.data).where(eq(storesTable.id, id)).returning();

@@ -35,6 +35,7 @@ import {
 } from "@workspace/api-zod";
 import { pushProductToShopify, syncShopifyCatalog } from "../lib/shopify";
 import { validateDiscoveryTiles } from "../lib/discovery-tiles";
+import { validateServiceSiteContent } from "../lib/service-site";
 
 const router: IRouter = Router();
 
@@ -99,6 +100,8 @@ function storefrontDesignResponse(store: typeof storesTable.$inferSelect) {
     featuredSectionTitle: store.featuredSectionTitle,
     featuredSectionDescription: store.featuredSectionDescription,
     featuredProductLimit: store.featuredProductLimit,
+    logoImageUrl: store.logoImageUrl,
+    serviceSiteContent: store.serviceSiteContent ?? null,
   };
 }
 
@@ -441,6 +444,8 @@ router.patch("/admin/storefront-design", requireStoreAdmin, async (req, res): Pr
     res.status(400).json({ error: parsed.error.message });
     return;
   }
+  const serviceSiteError = validateServiceSiteContent(parsed.data.serviceSiteContent);
+  if (serviceSiteError) { res.status(400).json({ error: serviceSiteError }); return; }
 
   const [store] = await db
     .update(storesTable)

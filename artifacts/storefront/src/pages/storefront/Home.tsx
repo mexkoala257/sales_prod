@@ -5,6 +5,7 @@ import React, { useEffect, useState } from 'react';
 import { useStorefront } from '@/context/StorefrontContext';
 import { useCartCount } from '@/lib/useCartCount';
 import { StorefrontCollectionGrid, StorefrontEditorial, StorefrontLookbook } from '@/components/storefront-homepage-layouts';
+import { ServiceSiteHome, ServiceSiteShell } from '@/components/service-site-layout';
 
 function useStorefrontEnabled() {
   const [enabled, setEnabled] = useState<boolean | null>(null);
@@ -148,9 +149,9 @@ export default function StorefrontHome() {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: config } = useGetStorefrontConfig(storeSlug, { query: { enabled: !!storeSlug } as any });
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { data: products, isLoading } = useListStorefrontProducts(storeSlug, { query: { enabled: !!storeSlug } as any });
+  const { data: products, isLoading } = useListStorefrontProducts(storeSlug, { query: { enabled: !!storeSlug && config?.homepageLayout !== 'service_booking' } as any });
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { data: categories } = useListStorefrontCategories(storeSlug, { query: { enabled: !!storeSlug } as any });
+  const { data: categories } = useListStorefrontCategories(storeSlug, { query: { enabled: !!storeSlug && config?.homepageLayout !== 'service_booking' } as any });
   const [heroImageFailed, setHeroImageFailed] = useState(false);
   useEffect(() => setHeroImageFailed(false), [config?.heroImageUrl]);
   const featuredLimit = Math.min(12, Math.max(1, config?.featuredProductLimit || 4));
@@ -212,6 +213,14 @@ export default function StorefrontHome() {
 
   if (!config) {
     return <StorefrontLayout><div className="grid min-h-[60vh] place-items-center text-sm text-stone-500">Loading storefront</div></StorefrontLayout>;
+  }
+
+  if (config.homepageLayout === 'service_booking') {
+    return (
+      <ServiceSiteShell config={config} storePath={sp}>
+        <ServiceSiteHome config={config} storePath={sp} />
+      </ServiceSiteShell>
+    );
   }
 
   const layoutProps = {

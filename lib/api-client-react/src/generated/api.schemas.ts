@@ -124,6 +124,165 @@ export interface HomepageSections {
   showFeatured: boolean;
 }
 
+export interface ServiceSiteHour {
+  /** @maxLength 80 */
+  days: string;
+  /** @maxLength 80 */
+  hours: string;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  note?: string | null;
+}
+
+export interface ServiceSiteItem {
+  /** @maxLength 60 */
+  id: string;
+  /** @maxLength 120 */
+  title: string;
+  /** @maxLength 600 */
+  description: string;
+}
+
+export interface ServiceSitePricingItem {
+  /** @maxLength 120 */
+  label: string;
+  /**
+     * @maxLength 40
+     * @nullable
+     */
+  price?: string | null;
+}
+
+export interface ServiceSitePricingGroup {
+  /** @maxLength 60 */
+  id: string;
+  /** @maxLength 120 */
+  title: string;
+  /**
+     * @maxLength 160
+     * @nullable
+     */
+  note?: string | null;
+  /** @maxItems 24 */
+  items: ServiceSitePricingItem[];
+}
+
+export interface ServiceSiteContent {
+  /**
+     * @maxLength 160
+     * @nullable
+     */
+  addressLine1?: string | null;
+  /**
+     * @maxLength 160
+     * @nullable
+     */
+  addressLine2?: string | null;
+  /**
+     * @maxLength 40
+     * @nullable
+     */
+  phone?: string | null;
+  /**
+     * @maxLength 160
+     * @nullable
+     */
+  email?: string | null;
+  /**
+     * @maxLength 300
+     * @nullable
+     */
+  facebookUrl?: string | null;
+  /**
+     * @maxLength 300
+     * @nullable
+     */
+  instagramUrl?: string | null;
+  /**
+     * @maxLength 300
+     * @nullable
+     */
+  faviconUrl?: string | null;
+  /** @maxItems 10 */
+  hours?: ServiceSiteHour[];
+  /**
+     * @maxLength 50
+     * @nullable
+     */
+  heroSecondaryCtaLabel?: string | null;
+  /**
+     * @maxLength 300
+     * @nullable
+     */
+  heroSecondaryCtaHref?: string | null;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  aboutHeading?: string | null;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  aboutName?: string | null;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  aboutRole?: string | null;
+  /**
+     * @maxLength 2000
+     * @nullable
+     */
+  aboutBio?: string | null;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  aboutImageUrl?: string | null;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  servicesHeading?: string | null;
+  /**
+     * @maxLength 50
+     * @nullable
+     */
+  servicesCtaLabel?: string | null;
+  /** @maxItems 24 */
+  services?: ServiceSiteItem[];
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  pricingHeading?: string | null;
+  /** @maxItems 12 */
+  pricingGroups?: ServiceSitePricingGroup[];
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  bookingPageTitle?: string | null;
+  /**
+     * @maxLength 300
+     * @nullable
+     */
+  bookingPageSubtitle?: string | null;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  bookingEmbedUrl?: string | null;
+  /**
+     * @maxLength 300
+     * @nullable
+     */
+  bookingNotice?: string | null;
+}
+
 export type StorefrontDesignHomepageLayout = typeof StorefrontDesignHomepageLayout[keyof typeof StorefrontDesignHomepageLayout];
 
 
@@ -131,6 +290,7 @@ export const StorefrontDesignHomepageLayout = {
   editorial: 'editorial',
   lookbook: 'lookbook',
   collection_grid: 'collection_grid',
+  service_booking: 'service_booking',
 } as const;
 
 export interface StorefrontDesign {
@@ -157,6 +317,9 @@ export interface StorefrontDesign {
      * @maximum 12
      */
   featuredProductLimit: number;
+  /** @nullable */
+  logoImageUrl?: string | null;
+  serviceSiteContent?: ServiceSiteContent | null;
 }
 
 export type StorefrontDesignUpdateHomepageLayout = typeof StorefrontDesignUpdateHomepageLayout[keyof typeof StorefrontDesignUpdateHomepageLayout];
@@ -166,6 +329,7 @@ export const StorefrontDesignUpdateHomepageLayout = {
   editorial: 'editorial',
   lookbook: 'lookbook',
   collection_grid: 'collection_grid',
+  service_booking: 'service_booking',
 } as const;
 
 export interface StorefrontDesignUpdate {
@@ -213,6 +377,9 @@ export interface StorefrontDesignUpdate {
      * @maximum 12
      */
   featuredProductLimit?: number;
+  /** @nullable */
+  logoImageUrl?: string | null;
+  serviceSiteContent?: ServiceSiteContent | null;
 }
 
 export type StoreFontFamily = typeof StoreFontFamily[keyof typeof StoreFontFamily];
@@ -232,6 +399,7 @@ export const StoreHomepageLayout = {
   editorial: 'editorial',
   lookbook: 'lookbook',
   collection_grid: 'collection_grid',
+  service_booking: 'service_booking',
 } as const;
 
 export type StoreButtonStyle = typeof StoreButtonStyle[keyof typeof StoreButtonStyle];
@@ -283,6 +451,7 @@ export interface Store {
   discoveryTiles?: StorefrontDiscoveryTile[] | null;
   homepageLayout?: StoreHomepageLayout;
   homepageSections?: HomepageSections;
+  serviceSiteContent?: ServiceSiteContent | null;
   buttonStyle?: StoreButtonStyle;
   isActive: boolean;
   demoMode: boolean;
@@ -321,6 +490,7 @@ export const StoreInputHomepageLayout = {
   editorial: 'editorial',
   lookbook: 'lookbook',
   collection_grid: 'collection_grid',
+  service_booking: 'service_booking',
 } as const;
 
 export type StoreInputButtonStyle = typeof StoreInputButtonStyle[keyof typeof StoreInputButtonStyle];
@@ -357,6 +527,7 @@ export interface StoreInput {
   discoveryTiles?: StorefrontDiscoveryTile[];
   homepageLayout?: StoreInputHomepageLayout;
   homepageSections?: HomepageSections;
+  serviceSiteContent?: ServiceSiteContent | null;
   buttonStyle?: StoreInputButtonStyle;
   demoMode?: boolean;
   /**
@@ -386,6 +557,7 @@ export const StoreUpdateHomepageLayout = {
   editorial: 'editorial',
   lookbook: 'lookbook',
   collection_grid: 'collection_grid',
+  service_booking: 'service_booking',
 } as const;
 
 export type StoreUpdateButtonStyle = typeof StoreUpdateButtonStyle[keyof typeof StoreUpdateButtonStyle];
@@ -421,6 +593,7 @@ export interface StoreUpdate {
   discoveryTiles?: StorefrontDiscoveryTile[];
   homepageLayout?: StoreUpdateHomepageLayout;
   homepageSections?: HomepageSections;
+  serviceSiteContent?: ServiceSiteContent | null;
   buttonStyle?: StoreUpdateButtonStyle;
   isActive?: boolean;
   demoMode?: boolean;
@@ -441,6 +614,7 @@ export const StorefrontConfigHomepageLayout = {
   editorial: 'editorial',
   lookbook: 'lookbook',
   collection_grid: 'collection_grid',
+  service_booking: 'service_booking',
 } as const;
 
 export type StorefrontConfigButtonStyle = typeof StorefrontConfigButtonStyle[keyof typeof StorefrontConfigButtonStyle];
@@ -488,6 +662,7 @@ export interface StorefrontConfig {
   discoveryTiles?: StorefrontDiscoveryTile[] | null;
   homepageLayout?: StorefrontConfigHomepageLayout;
   homepageSections?: HomepageSections;
+  serviceSiteContent?: ServiceSiteContent | null;
   buttonStyle?: StorefrontConfigButtonStyle;
 }
 

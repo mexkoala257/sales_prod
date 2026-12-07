@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { HomepageSections } from './homepageSections';
+import type { ServiceSiteContent } from './serviceSiteContent';
 import type { StorefrontDiscoveryTile } from './storefrontDiscoveryTile';
 import type { StoreUpdateButtonStyle } from './storeUpdateButtonStyle';
 import type { StoreUpdateFontFamily } from './storeUpdateFontFamily';
@@ -36,6 +37,7 @@ export interface StoreUpdate {
   discoveryTiles?: StorefrontDiscoveryTile[];
   homepageLayout?: StoreUpdateHomepageLayout;
   homepageSections?: HomepageSections;
+  serviceSiteContent?: ServiceSiteContent | null;
   buttonStyle?: StoreUpdateButtonStyle;
   isActive?: boolean;
   demoMode?: boolean;

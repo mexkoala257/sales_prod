@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { HomepageSections } from './homepageSections';
+import type { ServiceSiteContent } from './serviceSiteContent';
 import type { StorefrontDesignUpdateHomepageLayout } from './storefrontDesignUpdateHomepageLayout';
 
 export interface StorefrontDesignUpdate {
@@ -53,4 +54,7 @@ export interface StorefrontDesignUpdate {
      * @maximum 12
      */
   featuredProductLimit?: number;
+  /** @nullable */
+  logoImageUrl?: string | null;
+  serviceSiteContent?: ServiceSiteContent | null;
 }

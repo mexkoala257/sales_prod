@@ -20,7 +20,58 @@ export type StorefrontDiscoveryTile =
       visible: boolean;
     };
 
-export type HomepageLayout = "editorial" | "lookbook" | "collection_grid";
+export type HomepageLayout = "editorial" | "lookbook" | "collection_grid" | "service_booking";
+
+export type ServiceSiteHour = {
+  days: string;
+  hours: string;
+  note?: string | null;
+};
+
+export type ServiceSiteItem = {
+  id: string;
+  title: string;
+  description: string;
+};
+
+export type ServiceSitePricingItem = {
+  label: string;
+  price?: string | null;
+};
+
+export type ServiceSitePricingGroup = {
+  id: string;
+  title: string;
+  note?: string | null;
+  items: ServiceSitePricingItem[];
+};
+
+export type ServiceSiteContent = {
+  addressLine1?: string | null;
+  addressLine2?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  facebookUrl?: string | null;
+  instagramUrl?: string | null;
+  faviconUrl?: string | null;
+  hours?: ServiceSiteHour[];
+  heroSecondaryCtaLabel?: string | null;
+  heroSecondaryCtaHref?: string | null;
+  aboutHeading?: string | null;
+  aboutName?: string | null;
+  aboutRole?: string | null;
+  aboutBio?: string | null;
+  aboutImageUrl?: string | null;
+  servicesHeading?: string | null;
+  servicesCtaLabel?: string | null;
+  services?: ServiceSiteItem[];
+  pricingHeading?: string | null;
+  pricingGroups?: ServiceSitePricingGroup[];
+  bookingPageTitle?: string | null;
+  bookingPageSubtitle?: string | null;
+  bookingEmbedUrl?: string | null;
+  bookingNotice?: string | null;
+};
 
 export type HomepageSections = {
   showDiscovery: boolean;
@@ -54,6 +105,7 @@ export const storesTable = pgTable("stores", {
     showValues: true,
     showFeatured: true,
   }),
+  serviceSiteContent: jsonb("service_site_content").$type<ServiceSiteContent | null>(),
   buttonStyle: text("button_style").notNull().default("square"),
   isActive: boolean("is_active").notNull().default(true),
   demoMode: boolean("demo_mode").notNull().default(true),

@@ -13,4 +13,5 @@ export const StorefrontDesignUpdateHomepageLayout = {
   editorial: 'editorial',
   lookbook: 'lookbook',
   collection_grid: 'collection_grid',
+  service_booking: 'service_booking',
 } as const;

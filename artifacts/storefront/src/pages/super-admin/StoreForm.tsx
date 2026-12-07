@@ -1,13 +1,28 @@
 import { useState, useEffect } from 'react';
 import { useLocation, useParams } from 'wouter';
-import { useCreateStore, useUpdateStore, useGetStore, useListStorefrontCategories, StoreInputFontFamily, StoreUpdateFontFamily, StoreInputButtonStyle, StoreUpdateButtonStyle, StoreInputHomepageLayout, StoreUpdateHomepageLayout, type StorefrontDiscoveryTile } from '@workspace/api-client-react';
+import {
+  useCreateStore,
+  useUpdateStore,
+  useGetStore,
+  useListStorefrontCategories,
+  StoreInputFontFamily,
+  StoreUpdateFontFamily,
+  StoreInputButtonStyle,
+  StoreUpdateButtonStyle,
+  StoreInputHomepageLayout,
+  StoreUpdateHomepageLayout,
+  type ServiceSiteContent,
+  type StorefrontDiscoveryTile,
+} from '@workspace/api-client-react';
 import { Card, CardContent, CardHeader, CardTitle, Button, Input, Label, Textarea } from '@/components/ui';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useQueryClient } from '@tanstack/react-query';
 import { getListStoresQueryKey } from '@workspace/api-client-react';
-import { Globe } from 'lucide-react';
+import { Globe, Sparkles } from 'lucide-react';
 import { DiscoveryTileEditor } from '@/components/DiscoveryTileEditor';
 import { StorefrontLayoutPicker } from '@/components/storefront-layout-picker';
+import { ServiceSiteEditor } from '@/components/ServiceSiteEditor';
+import { MRAE_STORE_PRESET, createEmptyServiceSiteContent } from '@/lib/service-site-presets';
 
 export default function SuperAdminStoreForm() {
   const { id } = useParams();
@@ -25,6 +40,9 @@ export default function SuperAdminStoreForm() {
     name: '',
     slug: '',
     customDomain: '',
+    logoText: '',
+    logoImageUrl: '',
+    announcementBar: '',
     primaryColor: '#000000',
     accentColor: '#f3f4f6',
     fontFamily: StoreInputFontFamily.Inter as StoreInputFontFamily | StoreUpdateFontFamily,
@@ -40,6 +58,7 @@ export default function SuperAdminStoreForm() {
     discoveryTiles: [] as StorefrontDiscoveryTile[],
     homepageLayout: StoreInputHomepageLayout.editorial as StoreInputHomepageLayout | StoreUpdateHomepageLayout,
     homepageSections: { showDiscovery: true, showValues: true, showFeatured: true },
+    serviceSiteContent: null as ServiceSiteContent | null,
     buttonStyle: StoreInputButtonStyle.square as StoreInputButtonStyle | StoreUpdateButtonStyle,
     demoMode: false,
     isActive: true,
@@ -51,6 +70,9 @@ export default function SuperAdminStoreForm() {
         name: store.name,
         slug: store.slug,
         customDomain: store.customDomain ?? '',
+        logoText: store.logoText || '',
+        logoImageUrl: store.logoImageUrl || '',
+        announcementBar: store.announcementBar || '',
         primaryColor: store.primaryColor || '#000000',
         accentColor: store.accentColor || '#f3f4f6',
         fontFamily: store.fontFamily as StoreInputFontFamily,
@@ -66,6 +88,7 @@ export default function SuperAdminStoreForm() {
         discoveryTiles: store.discoveryTiles || [],
         homepageLayout: (store.homepageLayout || StoreInputHomepageLayout.editorial) as StoreInputHomepageLayout,
         homepageSections: store.homepageSections || { showDiscovery: true, showValues: true, showFeatured: true },
+        serviceSiteContent: store.serviceSiteContent ?? null,
         buttonStyle: (store.buttonStyle || StoreInputButtonStyle.square) as StoreInputButtonStyle,
         demoMode: store.demoMode,
         isActive: store.isActive,
@@ -73,8 +96,37 @@ export default function SuperAdminStoreForm() {
     }
   }, [store, isEditing]);
 
+  const isServiceSite = formData.homepageLayout === 'service_booking';
+
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { data: categories, isLoading: categoriesLoading } = useListStorefrontCategories(formData.slug, { query: { enabled: isEditing && !!formData.slug } as any });
+  const { data: categories, isLoading: categoriesLoading } = useListStorefrontCategories(formData.slug, {
+    query: { enabled: isEditing && !!formData.slug && !isServiceSite } as any,
+  });
+
+  const applyMRaePreset = () => {
+    setFormData((current) => ({
+      ...current,
+      name: MRAE_STORE_PRESET.name,
+      slug: isEditing ? current.slug : MRAE_STORE_PRESET.slug,
+      customDomain: MRAE_STORE_PRESET.customDomain,
+      logoText: MRAE_STORE_PRESET.logoText,
+      logoImageUrl: MRAE_STORE_PRESET.logoImageUrl,
+      announcementBar: '',
+      primaryColor: MRAE_STORE_PRESET.primaryColor,
+      accentColor: MRAE_STORE_PRESET.accentColor,
+      fontFamily: StoreInputFontFamily.Playfair_Display,
+      buttonStyle: StoreInputButtonStyle.square,
+      homepageLayout: StoreInputHomepageLayout.service_booking,
+      homepageSections: { ...MRAE_STORE_PRESET.homepageSections },
+      heroEyebrow: MRAE_STORE_PRESET.heroEyebrow,
+      heroTitle: MRAE_STORE_PRESET.heroTitle,
+      heroSubtitle: MRAE_STORE_PRESET.heroSubtitle,
+      heroImageUrl: MRAE_STORE_PRESET.heroImageUrl,
+      heroCtaLabel: MRAE_STORE_PRESET.heroCtaLabel,
+      shopNavigationLabel: MRAE_STORE_PRESET.shopNavigationLabel,
+      serviceSiteContent: structuredClone(MRAE_STORE_PRESET.serviceSiteContent),
+    }));
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -93,8 +145,14 @@ export default function SuperAdminStoreForm() {
     const data = {
       ...formData,
       customDomain: domain,
+      logoText: formData.logoText || undefined,
+      logoImageUrl: formData.logoImageUrl || undefined,
+      announcementBar: formData.announcementBar || undefined,
       fontFamily: formData.fontFamily || (store?.fontFamily as StoreInputFontFamily) || StoreInputFontFamily.Inter,
       buttonStyle: formData.buttonStyle || (store?.buttonStyle as StoreInputButtonStyle) || StoreInputButtonStyle.square,
+      serviceSiteContent: isServiceSite
+        ? (formData.serviceSiteContent || createEmptyServiceSiteContent())
+        : formData.serviceSiteContent,
     };
 
     if (isEditing) {
@@ -105,7 +163,10 @@ export default function SuperAdminStoreForm() {
             queryClient.invalidateQueries({ queryKey: getListStoresQueryKey() });
             setLocation('/super-admin/stores');
           },
-          onError: () => setSaveError('We could not save this store. Check each field and try again.'),
+          onError: (err: unknown) => {
+            const msg = err instanceof Error ? err.message : '';
+            setSaveError(msg || 'We could not save this store. Check each field and try again.');
+          },
         },
       );
     } else {
@@ -116,7 +177,10 @@ export default function SuperAdminStoreForm() {
             queryClient.invalidateQueries({ queryKey: getListStoresQueryKey() });
             setLocation('/super-admin/stores');
           },
-          onError: () => setSaveError('We could not save this store. Check each field and try again.'),
+          onError: (err: unknown) => {
+            const msg = err instanceof Error ? err.message : '';
+            setSaveError(msg || 'We could not save this store. Check each field and try again.');
+          },
         },
       );
     }
@@ -124,11 +188,31 @@ export default function SuperAdminStoreForm() {
 
   if (isEditing && isLoading) return <div className="animate-pulse">Loading...</div>;
 
+  const sectionToggleLabels = isServiceSite
+    ? ([
+        ['showDiscovery', 'About / Practitioner'],
+        ['showValues', 'Services'],
+        ['showFeatured', 'Pricing Guide'],
+      ] as const)
+    : ([
+        ['showDiscovery', 'Discovery links'],
+        ['showValues', 'Store story'],
+        ['showFeatured', 'Featured products'],
+      ] as const);
+
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight">{isEditing ? 'Configure Store' : 'Deploy New Store'}</h1>
-        <p className="text-muted-foreground mt-1">Platform tenant configuration parameters.</p>
+    <div className="max-w-4xl mx-auto space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-3xl font-semibold tracking-tight">{isEditing ? 'Configure Store' : 'Deploy New Store'}</h1>
+          <p className="text-muted-foreground mt-1">Platform tenant configuration parameters.</p>
+        </div>
+        {!isEditing && (
+          <Button type="button" variant="outline" onClick={applyMRaePreset} className="rounded-none">
+            <Sparkles className="mr-2 h-4 w-4" />
+            Load mRae Massage Preset
+          </Button>
+        )}
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-8">
@@ -149,6 +233,17 @@ export default function SuperAdminStoreForm() {
               </div>
             </div>
 
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="space-y-2">
+                <Label>Logo Image URL</Label>
+                <Input value={formData.logoImageUrl} onChange={e => setFormData({ ...formData, logoImageUrl: e.target.value })} placeholder="/brands/mrae/logo.webp or https://..." className="rounded-none font-mono" />
+              </div>
+              <div className="space-y-2">
+                <Label>Logo Fallback Text</Label>
+                <Input value={formData.logoText} onChange={e => setFormData({ ...formData, logoText: e.target.value })} placeholder="Brand wordmark" className="rounded-none" />
+              </div>
+            </div>
+
             {/* Custom Domain */}
             <div className="space-y-2 pt-2 border-t">
               <Label className="flex items-center gap-1.5">
@@ -158,12 +253,12 @@ export default function SuperAdminStoreForm() {
               <Input
                 value={formData.customDomain}
                 onChange={e => setFormData({ ...formData, customDomain: e.target.value })}
-                placeholder="apexathletics.com"
+                placeholder="mraemassage.com"
                 className="rounded-none font-mono"
               />
               <p className="text-xs text-muted-foreground">
                 Optional. Point this domain's DNS A record at your server IP. Leave blank to use the slug-based URL only.
-                When set, consumers visiting this domain will see this storefront without any platform branding.
+                When set, visitors arriving on this domain will see this site without any platform branding.
               </p>
             </div>
 
@@ -183,18 +278,40 @@ export default function SuperAdminStoreForm() {
         <Card className="rounded-none shadow-sm">
           <CardHeader>
             <CardTitle>Homepage Layout</CardTitle>
-            <p className="text-sm text-muted-foreground">Choose how this store’s campaign, discovery links, and products are arranged. Existing storefronts keep Editorial until changed.</p>
+            <p className="text-sm text-muted-foreground">Choose a retail storefront layout or the Service & Booking studio layout. Existing storefronts keep their current layout until changed.</p>
           </CardHeader>
           <CardContent className="space-y-6">
-            <StorefrontLayoutPicker value={formData.homepageLayout} onChange={(homepageLayout) => setFormData({ ...formData, homepageLayout })} />
+            <StorefrontLayoutPicker
+              value={formData.homepageLayout}
+              onChange={(homepageLayout) =>
+                setFormData((current) => ({
+                  ...current,
+                  homepageLayout,
+                  serviceSiteContent:
+                    homepageLayout === 'service_booking' && !current.serviceSiteContent
+                      ? createEmptyServiceSiteContent()
+                      : current.serviceSiteContent,
+                }))
+              }
+            />
             <div className="grid gap-3 md:grid-cols-3">
-              {[
-                ['showDiscovery', 'Discovery links'],
-                ['showValues', 'Store story'],
-                ['showFeatured', 'Featured products'],
-              ].map(([key, label]) => {
+              {sectionToggleLabels.map(([key, label]) => {
                 const sectionKey = key as keyof typeof formData.homepageSections;
-                return <label key={key} className="flex cursor-pointer items-center gap-3 border p-3 text-sm transition-colors hover:bg-muted/30"><input type="checkbox" checked={formData.homepageSections[sectionKey]} onChange={(event) => setFormData({ ...formData, homepageSections: { ...formData.homepageSections, [sectionKey]: event.target.checked } })} />{label}</label>;
+                return (
+                  <label key={key} className="flex cursor-pointer items-center gap-3 border p-3 text-sm transition-colors hover:bg-muted/30">
+                    <input
+                      type="checkbox"
+                      checked={formData.homepageSections[sectionKey]}
+                      onChange={(event) =>
+                        setFormData({
+                          ...formData,
+                          homepageSections: { ...formData.homepageSections, [sectionKey]: event.target.checked },
+                        })
+                      }
+                    />
+                    {label}
+                  </label>
+                );
               })}
             </div>
           </CardContent>
@@ -202,76 +319,85 @@ export default function SuperAdminStoreForm() {
 
         <Card className="rounded-none shadow-sm">
           <CardHeader>
-            <CardTitle>Storefront Content</CardTitle>
-            <p className="text-sm text-muted-foreground">Shape the public home page without changing code. Leave a field blank to use the storefront default.</p>
+            <CardTitle>{isServiceSite ? 'Hero Section' : 'Storefront Content'}</CardTitle>
+            <p className="text-sm text-muted-foreground">Shape the public home page without changing code. Leave a field blank to use the default.</p>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
-                <Label>Shop Navigation Label</Label>
-                <Input value={formData.shopNavigationLabel} onChange={e => setFormData({ ...formData, shopNavigationLabel: e.target.value })} placeholder="Shop" className="rounded-none" maxLength={30} />
+                <Label>{isServiceSite ? 'Header Booking Button Label' : 'Shop Navigation Label'}</Label>
+                <Input value={formData.shopNavigationLabel} onChange={e => setFormData({ ...formData, shopNavigationLabel: e.target.value })} placeholder={isServiceSite ? 'Appointments' : 'Shop'} className="rounded-none" maxLength={30} />
               </div>
               <div className="space-y-2">
                 <Label>Hero Eyebrow</Label>
-                <Input value={formData.heroEyebrow} onChange={e => setFormData({ ...formData, heroEyebrow: e.target.value })} placeholder="New season / Since 2026" className="rounded-none" maxLength={60} />
+                <Input value={formData.heroEyebrow} onChange={e => setFormData({ ...formData, heroEyebrow: e.target.value })} placeholder={isServiceSite ? 'Welcome To' : 'New season / Since 2026'} className="rounded-none" maxLength={60} />
               </div>
             </div>
             <div className="space-y-2">
               <Label>Hero Title</Label>
-              <Input value={formData.heroTitle} onChange={e => setFormData({ ...formData, heroTitle: e.target.value })} placeholder="Made to be lived in." className="rounded-none" maxLength={120} />
+              <Input value={formData.heroTitle} onChange={e => setFormData({ ...formData, heroTitle: e.target.value })} placeholder={isServiceSite ? 'mRae Therapeutic Massage' : 'Made to be lived in.'} className="rounded-none" maxLength={120} />
             </div>
             <div className="space-y-2">
               <Label>Hero Description</Label>
-              <Textarea value={formData.heroSubtitle} onChange={e => setFormData({ ...formData, heroSubtitle: e.target.value })} placeholder="A short, compelling introduction to your collection." className="rounded-none min-h-24" maxLength={280} />
+              <Textarea value={formData.heroSubtitle} onChange={e => setFormData({ ...formData, heroSubtitle: e.target.value })} placeholder="A short, compelling introduction." className="rounded-none min-h-24" maxLength={280} />
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
                 <Label>Hero Call-to-Action</Label>
-                <Input value={formData.heroCtaLabel} onChange={e => setFormData({ ...formData, heroCtaLabel: e.target.value })} placeholder="Shop the collection" className="rounded-none" maxLength={40} />
+                <Input value={formData.heroCtaLabel} onChange={e => setFormData({ ...formData, heroCtaLabel: e.target.value })} placeholder={isServiceSite ? 'Appointments' : 'Shop the collection'} className="rounded-none" maxLength={40} />
               </div>
               <div className="space-y-2">
                 <Label>Hero Image URL</Label>
-                <Input value={formData.heroImageUrl} onChange={e => setFormData({ ...formData, heroImageUrl: e.target.value })} placeholder="https://..." className="rounded-none" type="url" />
+                <Input value={formData.heroImageUrl} onChange={e => setFormData({ ...formData, heroImageUrl: e.target.value })} placeholder="/brands/mrae/hero.jpg or https://..." className="rounded-none font-mono" />
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="rounded-none shadow-sm">
-          <CardHeader>
-            <CardTitle>Merchandising</CardTitle>
-            <p className="text-sm text-muted-foreground">Control the featured-product moment at the top of your storefront.</p>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="space-y-2">
-                <Label>Featured Section Title</Label>
-                <Input value={formData.featuredSectionTitle} onChange={e => setFormData({ ...formData, featuredSectionTitle: e.target.value })} placeholder="Featured arrivals" className="rounded-none" maxLength={80} />
-              </div>
-              <div className="space-y-2">
-                <Label>Featured Product Count</Label>
-                <Input type="number" min={1} max={12} value={formData.featuredProductLimit} onChange={e => setFormData({ ...formData, featuredProductLimit: Math.min(12, Math.max(1, Number(e.target.value) || 1)) })} className="rounded-none" />
-              </div>
-            </div>
-            <div className="space-y-2">
-              <Label>Featured Section Description</Label>
-              <Textarea value={formData.featuredSectionDescription} onChange={e => setFormData({ ...formData, featuredSectionDescription: e.target.value })} placeholder="Optional supporting copy for the featured collection." className="rounded-none min-h-20" maxLength={220} />
-            </div>
-          </CardContent>
-        </Card>
-
-        {!isEditing ? (
-          <Card className="rounded-none shadow-sm">
-            <CardHeader><CardTitle>Discovery Tiles</CardTitle></CardHeader>
-            <CardContent><p className="rounded-none border border-dashed p-4 text-sm text-muted-foreground">Create this store first, then add categories and choose the discovery tiles for its home page.</p></CardContent>
-          </Card>
-        ) : (
-          <DiscoveryTileEditor
-            tiles={formData.discoveryTiles}
-            categories={categories}
-            categoriesLoading={categoriesLoading}
-            onChange={(discoveryTiles) => setFormData((current) => ({ ...current, discoveryTiles }))}
+        {isServiceSite ? (
+          <ServiceSiteEditor
+            value={formData.serviceSiteContent || createEmptyServiceSiteContent()}
+            onChange={(serviceSiteContent) => setFormData((current) => ({ ...current, serviceSiteContent }))}
           />
+        ) : (
+          <>
+            <Card className="rounded-none shadow-sm">
+              <CardHeader>
+                <CardTitle>Merchandising</CardTitle>
+                <p className="text-sm text-muted-foreground">Control the featured-product moment at the top of your storefront.</p>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label>Featured Section Title</Label>
+                    <Input value={formData.featuredSectionTitle} onChange={e => setFormData({ ...formData, featuredSectionTitle: e.target.value })} placeholder="Featured arrivals" className="rounded-none" maxLength={80} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Featured Product Count</Label>
+                    <Input type="number" min={1} max={12} value={formData.featuredProductLimit} onChange={e => setFormData({ ...formData, featuredProductLimit: Math.min(12, Math.max(1, Number(e.target.value) || 1)) })} className="rounded-none" />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label>Featured Section Description</Label>
+                  <Textarea value={formData.featuredSectionDescription} onChange={e => setFormData({ ...formData, featuredSectionDescription: e.target.value })} placeholder="Optional supporting copy for the featured collection." className="rounded-none min-h-20" maxLength={220} />
+                </div>
+              </CardContent>
+            </Card>
+
+            {!isEditing ? (
+              <Card className="rounded-none shadow-sm">
+                <CardHeader><CardTitle>Discovery Tiles</CardTitle></CardHeader>
+                <CardContent><p className="rounded-none border border-dashed p-4 text-sm text-muted-foreground">Create this store first, then add categories and choose the discovery tiles for its home page.</p></CardContent>
+              </Card>
+            ) : (
+              <DiscoveryTileEditor
+                tiles={formData.discoveryTiles}
+                categories={categories}
+                categoriesLoading={categoriesLoading}
+                onChange={(discoveryTiles) => setFormData((current) => ({ ...current, discoveryTiles }))}
+              />
+            )}
+          </>
         )}
 
         <Card className="rounded-none shadow-sm">

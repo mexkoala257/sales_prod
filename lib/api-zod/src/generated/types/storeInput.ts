@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { HomepageSections } from './homepageSections';
+import type { ServiceSiteContent } from './serviceSiteContent';
 import type { StorefrontDiscoveryTile } from './storefrontDiscoveryTile';
 import type { StoreInputButtonStyle } from './storeInputButtonStyle';
 import type { StoreInputFontFamily } from './storeInputFontFamily';
@@ -37,6 +38,7 @@ export interface StoreInput {
   discoveryTiles?: StorefrontDiscoveryTile[];
   homepageLayout?: StoreInputHomepageLayout;
   homepageSections?: HomepageSections;
+  serviceSiteContent?: ServiceSiteContent | null;
   buttonStyle?: StoreInputButtonStyle;
   demoMode?: boolean;
   /**

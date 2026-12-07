@@ -70,6 +70,7 @@ function storeConfigResponse(store: typeof storesTable.$inferSelect) {
     discoveryTiles: store.discoveryTiles,
     homepageLayout: store.homepageLayout,
     homepageSections: store.homepageSections,
+    serviceSiteContent: store.serviceSiteContent ?? null,
     buttonStyle: store.buttonStyle,
   };
 }

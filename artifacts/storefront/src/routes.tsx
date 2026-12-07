@@ -38,6 +38,7 @@ import StorefrontHome from './pages/storefront/Home';
 import StorefrontProducts from './pages/storefront/Products';
 import StorefrontProductDetail from './pages/storefront/ProductDetail';
 import StorefrontCart from './pages/storefront/Cart';
+import StorefrontAppointments from './pages/storefront/Appointments';
 
 // Detect whether the app is running on a custom brand domain vs. the platform host.
 // Computed once at module load — hostname never changes during a session.
@@ -58,6 +59,9 @@ export function AppRoutes() {
       )}
       {isCustomDomain && (
         <Route path="/cart" component={StorefrontCart} />
+      )}
+      {isCustomDomain && (
+        <Route path="/appointments" component={StorefrontAppointments} />
       )}
 
       {/* ── Super Admin ───────────────────────────────────────────────── */}
@@ -99,6 +103,7 @@ export function AppRoutes() {
       <Route path="/store/:storeSlug/products" component={StorefrontProducts} />
       <Route path="/store/:storeSlug/products/:productId" component={StorefrontProductDetail} />
       <Route path="/store/:storeSlug/cart" component={StorefrontCart} />
+      <Route path="/store/:storeSlug/appointments" component={StorefrontAppointments} />
 
       {/* ── Custom domain root (after admin paths) ────────────────────── */}
       {isCustomDomain && (

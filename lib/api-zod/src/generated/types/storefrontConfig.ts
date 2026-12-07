@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { HomepageSections } from './homepageSections';
+import type { ServiceSiteContent } from './serviceSiteContent';
 import type { StorefrontConfigButtonStyle } from './storefrontConfigButtonStyle';
 import type { StorefrontConfigHomepageLayout } from './storefrontConfigHomepageLayout';
 import type { StorefrontDiscoveryTile } from './storefrontDiscoveryTile';
@@ -47,5 +48,6 @@ export interface StorefrontConfig {
   discoveryTiles?: StorefrontDiscoveryTile[] | null;
   homepageLayout?: StorefrontConfigHomepageLayout;
   homepageSections?: HomepageSections;
+  serviceSiteContent?: ServiceSiteContent | null;
   buttonStyle?: StorefrontConfigButtonStyle;
 }

@@ -164,6 +164,78 @@ export const listStoresResponseDiscoveryTilesItemTwoLabelMax = 80;
 
 export const listStoresResponseDiscoveryTilesMax = 12;
 
+export const listStoresResponseServiceSiteContentOneAddressLine1Max = 160;
+
+export const listStoresResponseServiceSiteContentOneAddressLine2Max = 160;
+
+export const listStoresResponseServiceSiteContentOnePhoneMax = 40;
+
+export const listStoresResponseServiceSiteContentOneEmailMax = 160;
+
+export const listStoresResponseServiceSiteContentOneFacebookUrlMax = 300;
+
+export const listStoresResponseServiceSiteContentOneInstagramUrlMax = 300;
+
+export const listStoresResponseServiceSiteContentOneFaviconUrlMax = 300;
+
+export const listStoresResponseServiceSiteContentOneHoursItemDaysMax = 80;
+
+export const listStoresResponseServiceSiteContentOneHoursItemHoursMax = 80;
+
+export const listStoresResponseServiceSiteContentOneHoursItemNoteMax = 120;
+
+export const listStoresResponseServiceSiteContentOneHoursMax = 10;
+
+export const listStoresResponseServiceSiteContentOneHeroSecondaryCtaLabelMax = 50;
+
+export const listStoresResponseServiceSiteContentOneHeroSecondaryCtaHrefMax = 300;
+
+export const listStoresResponseServiceSiteContentOneAboutHeadingMax = 120;
+
+export const listStoresResponseServiceSiteContentOneAboutNameMax = 120;
+
+export const listStoresResponseServiceSiteContentOneAboutRoleMax = 120;
+
+export const listStoresResponseServiceSiteContentOneAboutBioMax = 2000;
+
+export const listStoresResponseServiceSiteContentOneAboutImageUrlMax = 500;
+
+export const listStoresResponseServiceSiteContentOneServicesHeadingMax = 120;
+
+export const listStoresResponseServiceSiteContentOneServicesCtaLabelMax = 50;
+
+export const listStoresResponseServiceSiteContentOneServicesItemIdMax = 60;
+
+export const listStoresResponseServiceSiteContentOneServicesItemTitleMax = 120;
+
+export const listStoresResponseServiceSiteContentOneServicesItemDescriptionMax = 600;
+
+export const listStoresResponseServiceSiteContentOneServicesMax = 24;
+
+export const listStoresResponseServiceSiteContentOnePricingHeadingMax = 120;
+
+export const listStoresResponseServiceSiteContentOnePricingGroupsItemIdMax = 60;
+
+export const listStoresResponseServiceSiteContentOnePricingGroupsItemTitleMax = 120;
+
+export const listStoresResponseServiceSiteContentOnePricingGroupsItemNoteMax = 160;
+
+export const listStoresResponseServiceSiteContentOnePricingGroupsItemItemsItemLabelMax = 120;
+
+export const listStoresResponseServiceSiteContentOnePricingGroupsItemItemsItemPriceMax = 40;
+
+export const listStoresResponseServiceSiteContentOnePricingGroupsItemItemsMax = 24;
+
+export const listStoresResponseServiceSiteContentOnePricingGroupsMax = 12;
+
+export const listStoresResponseServiceSiteContentOneBookingPageTitleMax = 120;
+
+export const listStoresResponseServiceSiteContentOneBookingPageSubtitleMax = 300;
+
+export const listStoresResponseServiceSiteContentOneBookingEmbedUrlMax = 500;
+
+export const listStoresResponseServiceSiteContentOneBookingNoticeMax = 300;
+
 
 
 export const ListStoresResponseItem = zod.object({
@@ -198,12 +270,54 @@ export const ListStoresResponseItem = zod.object({
   "label": zod.string().min(1).max(listStoresResponseDiscoveryTilesItemTwoLabelMax),
   "visible": zod.boolean()
 })])).max(listStoresResponseDiscoveryTilesMax).nullish(),
-  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid']).optional(),
+  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid', 'service_booking']).optional(),
   "homepageSections": zod.object({
   "showDiscovery": zod.boolean(),
   "showValues": zod.boolean(),
   "showFeatured": zod.boolean()
 }).optional(),
+  "serviceSiteContent": zod.object({
+  "addressLine1": zod.string().max(listStoresResponseServiceSiteContentOneAddressLine1Max).nullish(),
+  "addressLine2": zod.string().max(listStoresResponseServiceSiteContentOneAddressLine2Max).nullish(),
+  "phone": zod.string().max(listStoresResponseServiceSiteContentOnePhoneMax).nullish(),
+  "email": zod.string().max(listStoresResponseServiceSiteContentOneEmailMax).nullish(),
+  "facebookUrl": zod.string().max(listStoresResponseServiceSiteContentOneFacebookUrlMax).nullish(),
+  "instagramUrl": zod.string().max(listStoresResponseServiceSiteContentOneInstagramUrlMax).nullish(),
+  "faviconUrl": zod.string().max(listStoresResponseServiceSiteContentOneFaviconUrlMax).nullish(),
+  "hours": zod.array(zod.object({
+  "days": zod.string().max(listStoresResponseServiceSiteContentOneHoursItemDaysMax),
+  "hours": zod.string().max(listStoresResponseServiceSiteContentOneHoursItemHoursMax),
+  "note": zod.string().max(listStoresResponseServiceSiteContentOneHoursItemNoteMax).nullish()
+})).max(listStoresResponseServiceSiteContentOneHoursMax).optional(),
+  "heroSecondaryCtaLabel": zod.string().max(listStoresResponseServiceSiteContentOneHeroSecondaryCtaLabelMax).nullish(),
+  "heroSecondaryCtaHref": zod.string().max(listStoresResponseServiceSiteContentOneHeroSecondaryCtaHrefMax).nullish(),
+  "aboutHeading": zod.string().max(listStoresResponseServiceSiteContentOneAboutHeadingMax).nullish(),
+  "aboutName": zod.string().max(listStoresResponseServiceSiteContentOneAboutNameMax).nullish(),
+  "aboutRole": zod.string().max(listStoresResponseServiceSiteContentOneAboutRoleMax).nullish(),
+  "aboutBio": zod.string().max(listStoresResponseServiceSiteContentOneAboutBioMax).nullish(),
+  "aboutImageUrl": zod.string().max(listStoresResponseServiceSiteContentOneAboutImageUrlMax).nullish(),
+  "servicesHeading": zod.string().max(listStoresResponseServiceSiteContentOneServicesHeadingMax).nullish(),
+  "servicesCtaLabel": zod.string().max(listStoresResponseServiceSiteContentOneServicesCtaLabelMax).nullish(),
+  "services": zod.array(zod.object({
+  "id": zod.string().max(listStoresResponseServiceSiteContentOneServicesItemIdMax),
+  "title": zod.string().max(listStoresResponseServiceSiteContentOneServicesItemTitleMax),
+  "description": zod.string().max(listStoresResponseServiceSiteContentOneServicesItemDescriptionMax)
+})).max(listStoresResponseServiceSiteContentOneServicesMax).optional(),
+  "pricingHeading": zod.string().max(listStoresResponseServiceSiteContentOnePricingHeadingMax).nullish(),
+  "pricingGroups": zod.array(zod.object({
+  "id": zod.string().max(listStoresResponseServiceSiteContentOnePricingGroupsItemIdMax),
+  "title": zod.string().max(listStoresResponseServiceSiteContentOnePricingGroupsItemTitleMax),
+  "note": zod.string().max(listStoresResponseServiceSiteContentOnePricingGroupsItemNoteMax).nullish(),
+  "items": zod.array(zod.object({
+  "label": zod.string().max(listStoresResponseServiceSiteContentOnePricingGroupsItemItemsItemLabelMax),
+  "price": zod.string().max(listStoresResponseServiceSiteContentOnePricingGroupsItemItemsItemPriceMax).nullish()
+})).max(listStoresResponseServiceSiteContentOnePricingGroupsItemItemsMax)
+})).max(listStoresResponseServiceSiteContentOnePricingGroupsMax).optional(),
+  "bookingPageTitle": zod.string().max(listStoresResponseServiceSiteContentOneBookingPageTitleMax).nullish(),
+  "bookingPageSubtitle": zod.string().max(listStoresResponseServiceSiteContentOneBookingPageSubtitleMax).nullish(),
+  "bookingEmbedUrl": zod.string().max(listStoresResponseServiceSiteContentOneBookingEmbedUrlMax).nullish(),
+  "bookingNotice": zod.string().max(listStoresResponseServiceSiteContentOneBookingNoticeMax).nullish()
+}).nullish(),
   "buttonStyle": zod.enum(['square', 'rounded']).optional(),
   "isActive": zod.boolean(),
   "demoMode": zod.boolean(),
@@ -236,6 +350,78 @@ export const createStoreBodyDiscoveryTilesItemTwoIdMax = 80;
 export const createStoreBodyDiscoveryTilesItemTwoLabelMax = 80;
 
 export const createStoreBodyDiscoveryTilesMax = 12;
+
+export const createStoreBodyServiceSiteContentOneAddressLine1Max = 160;
+
+export const createStoreBodyServiceSiteContentOneAddressLine2Max = 160;
+
+export const createStoreBodyServiceSiteContentOnePhoneMax = 40;
+
+export const createStoreBodyServiceSiteContentOneEmailMax = 160;
+
+export const createStoreBodyServiceSiteContentOneFacebookUrlMax = 300;
+
+export const createStoreBodyServiceSiteContentOneInstagramUrlMax = 300;
+
+export const createStoreBodyServiceSiteContentOneFaviconUrlMax = 300;
+
+export const createStoreBodyServiceSiteContentOneHoursItemDaysMax = 80;
+
+export const createStoreBodyServiceSiteContentOneHoursItemHoursMax = 80;
+
+export const createStoreBodyServiceSiteContentOneHoursItemNoteMax = 120;
+
+export const createStoreBodyServiceSiteContentOneHoursMax = 10;
+
+export const createStoreBodyServiceSiteContentOneHeroSecondaryCtaLabelMax = 50;
+
+export const createStoreBodyServiceSiteContentOneHeroSecondaryCtaHrefMax = 300;
+
+export const createStoreBodyServiceSiteContentOneAboutHeadingMax = 120;
+
+export const createStoreBodyServiceSiteContentOneAboutNameMax = 120;
+
+export const createStoreBodyServiceSiteContentOneAboutRoleMax = 120;
+
+export const createStoreBodyServiceSiteContentOneAboutBioMax = 2000;
+
+export const createStoreBodyServiceSiteContentOneAboutImageUrlMax = 500;
+
+export const createStoreBodyServiceSiteContentOneServicesHeadingMax = 120;
+
+export const createStoreBodyServiceSiteContentOneServicesCtaLabelMax = 50;
+
+export const createStoreBodyServiceSiteContentOneServicesItemIdMax = 60;
+
+export const createStoreBodyServiceSiteContentOneServicesItemTitleMax = 120;
+
+export const createStoreBodyServiceSiteContentOneServicesItemDescriptionMax = 600;
+
+export const createStoreBodyServiceSiteContentOneServicesMax = 24;
+
+export const createStoreBodyServiceSiteContentOnePricingHeadingMax = 120;
+
+export const createStoreBodyServiceSiteContentOnePricingGroupsItemIdMax = 60;
+
+export const createStoreBodyServiceSiteContentOnePricingGroupsItemTitleMax = 120;
+
+export const createStoreBodyServiceSiteContentOnePricingGroupsItemNoteMax = 160;
+
+export const createStoreBodyServiceSiteContentOnePricingGroupsItemItemsItemLabelMax = 120;
+
+export const createStoreBodyServiceSiteContentOnePricingGroupsItemItemsItemPriceMax = 40;
+
+export const createStoreBodyServiceSiteContentOnePricingGroupsItemItemsMax = 24;
+
+export const createStoreBodyServiceSiteContentOnePricingGroupsMax = 12;
+
+export const createStoreBodyServiceSiteContentOneBookingPageTitleMax = 120;
+
+export const createStoreBodyServiceSiteContentOneBookingPageSubtitleMax = 300;
+
+export const createStoreBodyServiceSiteContentOneBookingEmbedUrlMax = 500;
+
+export const createStoreBodyServiceSiteContentOneBookingNoticeMax = 300;
 
 
 
@@ -270,12 +456,54 @@ export const CreateStoreBody = zod.object({
   "label": zod.string().min(1).max(createStoreBodyDiscoveryTilesItemTwoLabelMax),
   "visible": zod.boolean()
 })])).max(createStoreBodyDiscoveryTilesMax).optional(),
-  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid']).optional(),
+  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid', 'service_booking']).optional(),
   "homepageSections": zod.object({
   "showDiscovery": zod.boolean(),
   "showValues": zod.boolean(),
   "showFeatured": zod.boolean()
 }).optional(),
+  "serviceSiteContent": zod.object({
+  "addressLine1": zod.string().max(createStoreBodyServiceSiteContentOneAddressLine1Max).nullish(),
+  "addressLine2": zod.string().max(createStoreBodyServiceSiteContentOneAddressLine2Max).nullish(),
+  "phone": zod.string().max(createStoreBodyServiceSiteContentOnePhoneMax).nullish(),
+  "email": zod.string().max(createStoreBodyServiceSiteContentOneEmailMax).nullish(),
+  "facebookUrl": zod.string().max(createStoreBodyServiceSiteContentOneFacebookUrlMax).nullish(),
+  "instagramUrl": zod.string().max(createStoreBodyServiceSiteContentOneInstagramUrlMax).nullish(),
+  "faviconUrl": zod.string().max(createStoreBodyServiceSiteContentOneFaviconUrlMax).nullish(),
+  "hours": zod.array(zod.object({
+  "days": zod.string().max(createStoreBodyServiceSiteContentOneHoursItemDaysMax),
+  "hours": zod.string().max(createStoreBodyServiceSiteContentOneHoursItemHoursMax),
+  "note": zod.string().max(createStoreBodyServiceSiteContentOneHoursItemNoteMax).nullish()
+})).max(createStoreBodyServiceSiteContentOneHoursMax).optional(),
+  "heroSecondaryCtaLabel": zod.string().max(createStoreBodyServiceSiteContentOneHeroSecondaryCtaLabelMax).nullish(),
+  "heroSecondaryCtaHref": zod.string().max(createStoreBodyServiceSiteContentOneHeroSecondaryCtaHrefMax).nullish(),
+  "aboutHeading": zod.string().max(createStoreBodyServiceSiteContentOneAboutHeadingMax).nullish(),
+  "aboutName": zod.string().max(createStoreBodyServiceSiteContentOneAboutNameMax).nullish(),
+  "aboutRole": zod.string().max(createStoreBodyServiceSiteContentOneAboutRoleMax).nullish(),
+  "aboutBio": zod.string().max(createStoreBodyServiceSiteContentOneAboutBioMax).nullish(),
+  "aboutImageUrl": zod.string().max(createStoreBodyServiceSiteContentOneAboutImageUrlMax).nullish(),
+  "servicesHeading": zod.string().max(createStoreBodyServiceSiteContentOneServicesHeadingMax).nullish(),
+  "servicesCtaLabel": zod.string().max(createStoreBodyServiceSiteContentOneServicesCtaLabelMax).nullish(),
+  "services": zod.array(zod.object({
+  "id": zod.string().max(createStoreBodyServiceSiteContentOneServicesItemIdMax),
+  "title": zod.string().max(createStoreBodyServiceSiteContentOneServicesItemTitleMax),
+  "description": zod.string().max(createStoreBodyServiceSiteContentOneServicesItemDescriptionMax)
+})).max(createStoreBodyServiceSiteContentOneServicesMax).optional(),
+  "pricingHeading": zod.string().max(createStoreBodyServiceSiteContentOnePricingHeadingMax).nullish(),
+  "pricingGroups": zod.array(zod.object({
+  "id": zod.string().max(createStoreBodyServiceSiteContentOnePricingGroupsItemIdMax),
+  "title": zod.string().max(createStoreBodyServiceSiteContentOnePricingGroupsItemTitleMax),
+  "note": zod.string().max(createStoreBodyServiceSiteContentOnePricingGroupsItemNoteMax).nullish(),
+  "items": zod.array(zod.object({
+  "label": zod.string().max(createStoreBodyServiceSiteContentOnePricingGroupsItemItemsItemLabelMax),
+  "price": zod.string().max(createStoreBodyServiceSiteContentOnePricingGroupsItemItemsItemPriceMax).nullish()
+})).max(createStoreBodyServiceSiteContentOnePricingGroupsItemItemsMax)
+})).max(createStoreBodyServiceSiteContentOnePricingGroupsMax).optional(),
+  "bookingPageTitle": zod.string().max(createStoreBodyServiceSiteContentOneBookingPageTitleMax).nullish(),
+  "bookingPageSubtitle": zod.string().max(createStoreBodyServiceSiteContentOneBookingPageSubtitleMax).nullish(),
+  "bookingEmbedUrl": zod.string().max(createStoreBodyServiceSiteContentOneBookingEmbedUrlMax).nullish(),
+  "bookingNotice": zod.string().max(createStoreBodyServiceSiteContentOneBookingNoticeMax).nullish()
+}).nullish(),
   "buttonStyle": zod.enum(['square', 'rounded']).optional(),
   "demoMode": zod.boolean().optional(),
   "customDomain": zod.string().nullish().describe('Custom domain pointing at this storefront (apex form, e.g. apexathletics.com). Pass null to clear.'),
@@ -297,6 +525,78 @@ export const createStoreResponseDiscoveryTilesItemTwoIdMax = 80;
 export const createStoreResponseDiscoveryTilesItemTwoLabelMax = 80;
 
 export const createStoreResponseDiscoveryTilesMax = 12;
+
+export const createStoreResponseServiceSiteContentOneAddressLine1Max = 160;
+
+export const createStoreResponseServiceSiteContentOneAddressLine2Max = 160;
+
+export const createStoreResponseServiceSiteContentOnePhoneMax = 40;
+
+export const createStoreResponseServiceSiteContentOneEmailMax = 160;
+
+export const createStoreResponseServiceSiteContentOneFacebookUrlMax = 300;
+
+export const createStoreResponseServiceSiteContentOneInstagramUrlMax = 300;
+
+export const createStoreResponseServiceSiteContentOneFaviconUrlMax = 300;
+
+export const createStoreResponseServiceSiteContentOneHoursItemDaysMax = 80;
+
+export const createStoreResponseServiceSiteContentOneHoursItemHoursMax = 80;
+
+export const createStoreResponseServiceSiteContentOneHoursItemNoteMax = 120;
+
+export const createStoreResponseServiceSiteContentOneHoursMax = 10;
+
+export const createStoreResponseServiceSiteContentOneHeroSecondaryCtaLabelMax = 50;
+
+export const createStoreResponseServiceSiteContentOneHeroSecondaryCtaHrefMax = 300;
+
+export const createStoreResponseServiceSiteContentOneAboutHeadingMax = 120;
+
+export const createStoreResponseServiceSiteContentOneAboutNameMax = 120;
+
+export const createStoreResponseServiceSiteContentOneAboutRoleMax = 120;
+
+export const createStoreResponseServiceSiteContentOneAboutBioMax = 2000;
+
+export const createStoreResponseServiceSiteContentOneAboutImageUrlMax = 500;
+
+export const createStoreResponseServiceSiteContentOneServicesHeadingMax = 120;
+
+export const createStoreResponseServiceSiteContentOneServicesCtaLabelMax = 50;
+
+export const createStoreResponseServiceSiteContentOneServicesItemIdMax = 60;
+
+export const createStoreResponseServiceSiteContentOneServicesItemTitleMax = 120;
+
+export const createStoreResponseServiceSiteContentOneServicesItemDescriptionMax = 600;
+
+export const createStoreResponseServiceSiteContentOneServicesMax = 24;
+
+export const createStoreResponseServiceSiteContentOnePricingHeadingMax = 120;
+
+export const createStoreResponseServiceSiteContentOnePricingGroupsItemIdMax = 60;
+
+export const createStoreResponseServiceSiteContentOnePricingGroupsItemTitleMax = 120;
+
+export const createStoreResponseServiceSiteContentOnePricingGroupsItemNoteMax = 160;
+
+export const createStoreResponseServiceSiteContentOnePricingGroupsItemItemsItemLabelMax = 120;
+
+export const createStoreResponseServiceSiteContentOnePricingGroupsItemItemsItemPriceMax = 40;
+
+export const createStoreResponseServiceSiteContentOnePricingGroupsItemItemsMax = 24;
+
+export const createStoreResponseServiceSiteContentOnePricingGroupsMax = 12;
+
+export const createStoreResponseServiceSiteContentOneBookingPageTitleMax = 120;
+
+export const createStoreResponseServiceSiteContentOneBookingPageSubtitleMax = 300;
+
+export const createStoreResponseServiceSiteContentOneBookingEmbedUrlMax = 500;
+
+export const createStoreResponseServiceSiteContentOneBookingNoticeMax = 300;
 
 
 
@@ -332,12 +632,54 @@ export const CreateStoreResponse = zod.object({
   "label": zod.string().min(1).max(createStoreResponseDiscoveryTilesItemTwoLabelMax),
   "visible": zod.boolean()
 })])).max(createStoreResponseDiscoveryTilesMax).nullish(),
-  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid']).optional(),
+  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid', 'service_booking']).optional(),
   "homepageSections": zod.object({
   "showDiscovery": zod.boolean(),
   "showValues": zod.boolean(),
   "showFeatured": zod.boolean()
 }).optional(),
+  "serviceSiteContent": zod.object({
+  "addressLine1": zod.string().max(createStoreResponseServiceSiteContentOneAddressLine1Max).nullish(),
+  "addressLine2": zod.string().max(createStoreResponseServiceSiteContentOneAddressLine2Max).nullish(),
+  "phone": zod.string().max(createStoreResponseServiceSiteContentOnePhoneMax).nullish(),
+  "email": zod.string().max(createStoreResponseServiceSiteContentOneEmailMax).nullish(),
+  "facebookUrl": zod.string().max(createStoreResponseServiceSiteContentOneFacebookUrlMax).nullish(),
+  "instagramUrl": zod.string().max(createStoreResponseServiceSiteContentOneInstagramUrlMax).nullish(),
+  "faviconUrl": zod.string().max(createStoreResponseServiceSiteContentOneFaviconUrlMax).nullish(),
+  "hours": zod.array(zod.object({
+  "days": zod.string().max(createStoreResponseServiceSiteContentOneHoursItemDaysMax),
+  "hours": zod.string().max(createStoreResponseServiceSiteContentOneHoursItemHoursMax),
+  "note": zod.string().max(createStoreResponseServiceSiteContentOneHoursItemNoteMax).nullish()
+})).max(createStoreResponseServiceSiteContentOneHoursMax).optional(),
+  "heroSecondaryCtaLabel": zod.string().max(createStoreResponseServiceSiteContentOneHeroSecondaryCtaLabelMax).nullish(),
+  "heroSecondaryCtaHref": zod.string().max(createStoreResponseServiceSiteContentOneHeroSecondaryCtaHrefMax).nullish(),
+  "aboutHeading": zod.string().max(createStoreResponseServiceSiteContentOneAboutHeadingMax).nullish(),
+  "aboutName": zod.string().max(createStoreResponseServiceSiteContentOneAboutNameMax).nullish(),
+  "aboutRole": zod.string().max(createStoreResponseServiceSiteContentOneAboutRoleMax).nullish(),
+  "aboutBio": zod.string().max(createStoreResponseServiceSiteContentOneAboutBioMax).nullish(),
+  "aboutImageUrl": zod.string().max(createStoreResponseServiceSiteContentOneAboutImageUrlMax).nullish(),
+  "servicesHeading": zod.string().max(createStoreResponseServiceSiteContentOneServicesHeadingMax).nullish(),
+  "servicesCtaLabel": zod.string().max(createStoreResponseServiceSiteContentOneServicesCtaLabelMax).nullish(),
+  "services": zod.array(zod.object({
+  "id": zod.string().max(createStoreResponseServiceSiteContentOneServicesItemIdMax),
+  "title": zod.string().max(createStoreResponseServiceSiteContentOneServicesItemTitleMax),
+  "description": zod.string().max(createStoreResponseServiceSiteContentOneServicesItemDescriptionMax)
+})).max(createStoreResponseServiceSiteContentOneServicesMax).optional(),
+  "pricingHeading": zod.string().max(createStoreResponseServiceSiteContentOnePricingHeadingMax).nullish(),
+  "pricingGroups": zod.array(zod.object({
+  "id": zod.string().max(createStoreResponseServiceSiteContentOnePricingGroupsItemIdMax),
+  "title": zod.string().max(createStoreResponseServiceSiteContentOnePricingGroupsItemTitleMax),
+  "note": zod.string().max(createStoreResponseServiceSiteContentOnePricingGroupsItemNoteMax).nullish(),
+  "items": zod.array(zod.object({
+  "label": zod.string().max(createStoreResponseServiceSiteContentOnePricingGroupsItemItemsItemLabelMax),
+  "price": zod.string().max(createStoreResponseServiceSiteContentOnePricingGroupsItemItemsItemPriceMax).nullish()
+})).max(createStoreResponseServiceSiteContentOnePricingGroupsItemItemsMax)
+})).max(createStoreResponseServiceSiteContentOnePricingGroupsMax).optional(),
+  "bookingPageTitle": zod.string().max(createStoreResponseServiceSiteContentOneBookingPageTitleMax).nullish(),
+  "bookingPageSubtitle": zod.string().max(createStoreResponseServiceSiteContentOneBookingPageSubtitleMax).nullish(),
+  "bookingEmbedUrl": zod.string().max(createStoreResponseServiceSiteContentOneBookingEmbedUrlMax).nullish(),
+  "bookingNotice": zod.string().max(createStoreResponseServiceSiteContentOneBookingNoticeMax).nullish()
+}).nullish(),
   "buttonStyle": zod.enum(['square', 'rounded']).optional(),
   "isActive": zod.boolean(),
   "demoMode": zod.boolean(),
@@ -374,6 +716,78 @@ export const getStoreResponseDiscoveryTilesItemTwoLabelMax = 80;
 
 export const getStoreResponseDiscoveryTilesMax = 12;
 
+export const getStoreResponseServiceSiteContentOneAddressLine1Max = 160;
+
+export const getStoreResponseServiceSiteContentOneAddressLine2Max = 160;
+
+export const getStoreResponseServiceSiteContentOnePhoneMax = 40;
+
+export const getStoreResponseServiceSiteContentOneEmailMax = 160;
+
+export const getStoreResponseServiceSiteContentOneFacebookUrlMax = 300;
+
+export const getStoreResponseServiceSiteContentOneInstagramUrlMax = 300;
+
+export const getStoreResponseServiceSiteContentOneFaviconUrlMax = 300;
+
+export const getStoreResponseServiceSiteContentOneHoursItemDaysMax = 80;
+
+export const getStoreResponseServiceSiteContentOneHoursItemHoursMax = 80;
+
+export const getStoreResponseServiceSiteContentOneHoursItemNoteMax = 120;
+
+export const getStoreResponseServiceSiteContentOneHoursMax = 10;
+
+export const getStoreResponseServiceSiteContentOneHeroSecondaryCtaLabelMax = 50;
+
+export const getStoreResponseServiceSiteContentOneHeroSecondaryCtaHrefMax = 300;
+
+export const getStoreResponseServiceSiteContentOneAboutHeadingMax = 120;
+
+export const getStoreResponseServiceSiteContentOneAboutNameMax = 120;
+
+export const getStoreResponseServiceSiteContentOneAboutRoleMax = 120;
+
+export const getStoreResponseServiceSiteContentOneAboutBioMax = 2000;
+
+export const getStoreResponseServiceSiteContentOneAboutImageUrlMax = 500;
+
+export const getStoreResponseServiceSiteContentOneServicesHeadingMax = 120;
+
+export const getStoreResponseServiceSiteContentOneServicesCtaLabelMax = 50;
+
+export const getStoreResponseServiceSiteContentOneServicesItemIdMax = 60;
+
+export const getStoreResponseServiceSiteContentOneServicesItemTitleMax = 120;
+
+export const getStoreResponseServiceSiteContentOneServicesItemDescriptionMax = 600;
+
+export const getStoreResponseServiceSiteContentOneServicesMax = 24;
+
+export const getStoreResponseServiceSiteContentOnePricingHeadingMax = 120;
+
+export const getStoreResponseServiceSiteContentOnePricingGroupsItemIdMax = 60;
+
+export const getStoreResponseServiceSiteContentOnePricingGroupsItemTitleMax = 120;
+
+export const getStoreResponseServiceSiteContentOnePricingGroupsItemNoteMax = 160;
+
+export const getStoreResponseServiceSiteContentOnePricingGroupsItemItemsItemLabelMax = 120;
+
+export const getStoreResponseServiceSiteContentOnePricingGroupsItemItemsItemPriceMax = 40;
+
+export const getStoreResponseServiceSiteContentOnePricingGroupsItemItemsMax = 24;
+
+export const getStoreResponseServiceSiteContentOnePricingGroupsMax = 12;
+
+export const getStoreResponseServiceSiteContentOneBookingPageTitleMax = 120;
+
+export const getStoreResponseServiceSiteContentOneBookingPageSubtitleMax = 300;
+
+export const getStoreResponseServiceSiteContentOneBookingEmbedUrlMax = 500;
+
+export const getStoreResponseServiceSiteContentOneBookingNoticeMax = 300;
+
 
 
 export const GetStoreResponse = zod.object({
@@ -408,12 +822,54 @@ export const GetStoreResponse = zod.object({
   "label": zod.string().min(1).max(getStoreResponseDiscoveryTilesItemTwoLabelMax),
   "visible": zod.boolean()
 })])).max(getStoreResponseDiscoveryTilesMax).nullish(),
-  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid']).optional(),
+  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid', 'service_booking']).optional(),
   "homepageSections": zod.object({
   "showDiscovery": zod.boolean(),
   "showValues": zod.boolean(),
   "showFeatured": zod.boolean()
 }).optional(),
+  "serviceSiteContent": zod.object({
+  "addressLine1": zod.string().max(getStoreResponseServiceSiteContentOneAddressLine1Max).nullish(),
+  "addressLine2": zod.string().max(getStoreResponseServiceSiteContentOneAddressLine2Max).nullish(),
+  "phone": zod.string().max(getStoreResponseServiceSiteContentOnePhoneMax).nullish(),
+  "email": zod.string().max(getStoreResponseServiceSiteContentOneEmailMax).nullish(),
+  "facebookUrl": zod.string().max(getStoreResponseServiceSiteContentOneFacebookUrlMax).nullish(),
+  "instagramUrl": zod.string().max(getStoreResponseServiceSiteContentOneInstagramUrlMax).nullish(),
+  "faviconUrl": zod.string().max(getStoreResponseServiceSiteContentOneFaviconUrlMax).nullish(),
+  "hours": zod.array(zod.object({
+  "days": zod.string().max(getStoreResponseServiceSiteContentOneHoursItemDaysMax),
+  "hours": zod.string().max(getStoreResponseServiceSiteContentOneHoursItemHoursMax),
+  "note": zod.string().max(getStoreResponseServiceSiteContentOneHoursItemNoteMax).nullish()
+})).max(getStoreResponseServiceSiteContentOneHoursMax).optional(),
+  "heroSecondaryCtaLabel": zod.string().max(getStoreResponseServiceSiteContentOneHeroSecondaryCtaLabelMax).nullish(),
+  "heroSecondaryCtaHref": zod.string().max(getStoreResponseServiceSiteContentOneHeroSecondaryCtaHrefMax).nullish(),
+  "aboutHeading": zod.string().max(getStoreResponseServiceSiteContentOneAboutHeadingMax).nullish(),
+  "aboutName": zod.string().max(getStoreResponseServiceSiteContentOneAboutNameMax).nullish(),
+  "aboutRole": zod.string().max(getStoreResponseServiceSiteContentOneAboutRoleMax).nullish(),
+  "aboutBio": zod.string().max(getStoreResponseServiceSiteContentOneAboutBioMax).nullish(),
+  "aboutImageUrl": zod.string().max(getStoreResponseServiceSiteContentOneAboutImageUrlMax).nullish(),
+  "servicesHeading": zod.string().max(getStoreResponseServiceSiteContentOneServicesHeadingMax).nullish(),
+  "servicesCtaLabel": zod.string().max(getStoreResponseServiceSiteContentOneServicesCtaLabelMax).nullish(),
+  "services": zod.array(zod.object({
+  "id": zod.string().max(getStoreResponseServiceSiteContentOneServicesItemIdMax),
+  "title": zod.string().max(getStoreResponseServiceSiteContentOneServicesItemTitleMax),
+  "description": zod.string().max(getStoreResponseServiceSiteContentOneServicesItemDescriptionMax)
+})).max(getStoreResponseServiceSiteContentOneServicesMax).optional(),
+  "pricingHeading": zod.string().max(getStoreResponseServiceSiteContentOnePricingHeadingMax).nullish(),
+  "pricingGroups": zod.array(zod.object({
+  "id": zod.string().max(getStoreResponseServiceSiteContentOnePricingGroupsItemIdMax),
+  "title": zod.string().max(getStoreResponseServiceSiteContentOnePricingGroupsItemTitleMax),
+  "note": zod.string().max(getStoreResponseServiceSiteContentOnePricingGroupsItemNoteMax).nullish(),
+  "items": zod.array(zod.object({
+  "label": zod.string().max(getStoreResponseServiceSiteContentOnePricingGroupsItemItemsItemLabelMax),
+  "price": zod.string().max(getStoreResponseServiceSiteContentOnePricingGroupsItemItemsItemPriceMax).nullish()
+})).max(getStoreResponseServiceSiteContentOnePricingGroupsItemItemsMax)
+})).max(getStoreResponseServiceSiteContentOnePricingGroupsMax).optional(),
+  "bookingPageTitle": zod.string().max(getStoreResponseServiceSiteContentOneBookingPageTitleMax).nullish(),
+  "bookingPageSubtitle": zod.string().max(getStoreResponseServiceSiteContentOneBookingPageSubtitleMax).nullish(),
+  "bookingEmbedUrl": zod.string().max(getStoreResponseServiceSiteContentOneBookingEmbedUrlMax).nullish(),
+  "bookingNotice": zod.string().max(getStoreResponseServiceSiteContentOneBookingNoticeMax).nullish()
+}).nullish(),
   "buttonStyle": zod.enum(['square', 'rounded']).optional(),
   "isActive": zod.boolean(),
   "demoMode": zod.boolean(),
@@ -450,6 +906,78 @@ export const updateStoreBodyDiscoveryTilesItemTwoLabelMax = 80;
 
 export const updateStoreBodyDiscoveryTilesMax = 12;
 
+export const updateStoreBodyServiceSiteContentOneAddressLine1Max = 160;
+
+export const updateStoreBodyServiceSiteContentOneAddressLine2Max = 160;
+
+export const updateStoreBodyServiceSiteContentOnePhoneMax = 40;
+
+export const updateStoreBodyServiceSiteContentOneEmailMax = 160;
+
+export const updateStoreBodyServiceSiteContentOneFacebookUrlMax = 300;
+
+export const updateStoreBodyServiceSiteContentOneInstagramUrlMax = 300;
+
+export const updateStoreBodyServiceSiteContentOneFaviconUrlMax = 300;
+
+export const updateStoreBodyServiceSiteContentOneHoursItemDaysMax = 80;
+
+export const updateStoreBodyServiceSiteContentOneHoursItemHoursMax = 80;
+
+export const updateStoreBodyServiceSiteContentOneHoursItemNoteMax = 120;
+
+export const updateStoreBodyServiceSiteContentOneHoursMax = 10;
+
+export const updateStoreBodyServiceSiteContentOneHeroSecondaryCtaLabelMax = 50;
+
+export const updateStoreBodyServiceSiteContentOneHeroSecondaryCtaHrefMax = 300;
+
+export const updateStoreBodyServiceSiteContentOneAboutHeadingMax = 120;
+
+export const updateStoreBodyServiceSiteContentOneAboutNameMax = 120;
+
+export const updateStoreBodyServiceSiteContentOneAboutRoleMax = 120;
+
+export const updateStoreBodyServiceSiteContentOneAboutBioMax = 2000;
+
+export const updateStoreBodyServiceSiteContentOneAboutImageUrlMax = 500;
+
+export const updateStoreBodyServiceSiteContentOneServicesHeadingMax = 120;
+
+export const updateStoreBodyServiceSiteContentOneServicesCtaLabelMax = 50;
+
+export const updateStoreBodyServiceSiteContentOneServicesItemIdMax = 60;
+
+export const updateStoreBodyServiceSiteContentOneServicesItemTitleMax = 120;
+
+export const updateStoreBodyServiceSiteContentOneServicesItemDescriptionMax = 600;
+
+export const updateStoreBodyServiceSiteContentOneServicesMax = 24;
+
+export const updateStoreBodyServiceSiteContentOnePricingHeadingMax = 120;
+
+export const updateStoreBodyServiceSiteContentOnePricingGroupsItemIdMax = 60;
+
+export const updateStoreBodyServiceSiteContentOnePricingGroupsItemTitleMax = 120;
+
+export const updateStoreBodyServiceSiteContentOnePricingGroupsItemNoteMax = 160;
+
+export const updateStoreBodyServiceSiteContentOnePricingGroupsItemItemsItemLabelMax = 120;
+
+export const updateStoreBodyServiceSiteContentOnePricingGroupsItemItemsItemPriceMax = 40;
+
+export const updateStoreBodyServiceSiteContentOnePricingGroupsItemItemsMax = 24;
+
+export const updateStoreBodyServiceSiteContentOnePricingGroupsMax = 12;
+
+export const updateStoreBodyServiceSiteContentOneBookingPageTitleMax = 120;
+
+export const updateStoreBodyServiceSiteContentOneBookingPageSubtitleMax = 300;
+
+export const updateStoreBodyServiceSiteContentOneBookingEmbedUrlMax = 500;
+
+export const updateStoreBodyServiceSiteContentOneBookingNoticeMax = 300;
+
 
 
 export const UpdateStoreBody = zod.object({
@@ -482,12 +1010,54 @@ export const UpdateStoreBody = zod.object({
   "label": zod.string().min(1).max(updateStoreBodyDiscoveryTilesItemTwoLabelMax),
   "visible": zod.boolean()
 })])).max(updateStoreBodyDiscoveryTilesMax).optional(),
-  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid']).optional(),
+  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid', 'service_booking']).optional(),
   "homepageSections": zod.object({
   "showDiscovery": zod.boolean(),
   "showValues": zod.boolean(),
   "showFeatured": zod.boolean()
 }).optional(),
+  "serviceSiteContent": zod.object({
+  "addressLine1": zod.string().max(updateStoreBodyServiceSiteContentOneAddressLine1Max).nullish(),
+  "addressLine2": zod.string().max(updateStoreBodyServiceSiteContentOneAddressLine2Max).nullish(),
+  "phone": zod.string().max(updateStoreBodyServiceSiteContentOnePhoneMax).nullish(),
+  "email": zod.string().max(updateStoreBodyServiceSiteContentOneEmailMax).nullish(),
+  "facebookUrl": zod.string().max(updateStoreBodyServiceSiteContentOneFacebookUrlMax).nullish(),
+  "instagramUrl": zod.string().max(updateStoreBodyServiceSiteContentOneInstagramUrlMax).nullish(),
+  "faviconUrl": zod.string().max(updateStoreBodyServiceSiteContentOneFaviconUrlMax).nullish(),
+  "hours": zod.array(zod.object({
+  "days": zod.string().max(updateStoreBodyServiceSiteContentOneHoursItemDaysMax),
+  "hours": zod.string().max(updateStoreBodyServiceSiteContentOneHoursItemHoursMax),
+  "note": zod.string().max(updateStoreBodyServiceSiteContentOneHoursItemNoteMax).nullish()
+})).max(updateStoreBodyServiceSiteContentOneHoursMax).optional(),
+  "heroSecondaryCtaLabel": zod.string().max(updateStoreBodyServiceSiteContentOneHeroSecondaryCtaLabelMax).nullish(),
+  "heroSecondaryCtaHref": zod.string().max(updateStoreBodyServiceSiteContentOneHeroSecondaryCtaHrefMax).nullish(),
+  "aboutHeading": zod.string().max(updateStoreBodyServiceSiteContentOneAboutHeadingMax).nullish(),
+  "aboutName": zod.string().max(updateStoreBodyServiceSiteContentOneAboutNameMax).nullish(),
+  "aboutRole": zod.string().max(updateStoreBodyServiceSiteContentOneAboutRoleMax).nullish(),
+  "aboutBio": zod.string().max(updateStoreBodyServiceSiteContentOneAboutBioMax).nullish(),
+  "aboutImageUrl": zod.string().max(updateStoreBodyServiceSiteContentOneAboutImageUrlMax).nullish(),
+  "servicesHeading": zod.string().max(updateStoreBodyServiceSiteContentOneServicesHeadingMax).nullish(),
+  "servicesCtaLabel": zod.string().max(updateStoreBodyServiceSiteContentOneServicesCtaLabelMax).nullish(),
+  "services": zod.array(zod.object({
+  "id": zod.string().max(updateStoreBodyServiceSiteContentOneServicesItemIdMax),
+  "title": zod.string().max(updateStoreBodyServiceSiteContentOneServicesItemTitleMax),
+  "description": zod.string().max(updateStoreBodyServiceSiteContentOneServicesItemDescriptionMax)
+})).max(updateStoreBodyServiceSiteContentOneServicesMax).optional(),
+  "pricingHeading": zod.string().max(updateStoreBodyServiceSiteContentOnePricingHeadingMax).nullish(),
+  "pricingGroups": zod.array(zod.object({
+  "id": zod.string().max(updateStoreBodyServiceSiteContentOnePricingGroupsItemIdMax),
+  "title": zod.string().max(updateStoreBodyServiceSiteContentOnePricingGroupsItemTitleMax),
+  "note": zod.string().max(updateStoreBodyServiceSiteContentOnePricingGroupsItemNoteMax).nullish(),
+  "items": zod.array(zod.object({
+  "label": zod.string().max(updateStoreBodyServiceSiteContentOnePricingGroupsItemItemsItemLabelMax),
+  "price": zod.string().max(updateStoreBodyServiceSiteContentOnePricingGroupsItemItemsItemPriceMax).nullish()
+})).max(updateStoreBodyServiceSiteContentOnePricingGroupsItemItemsMax)
+})).max(updateStoreBodyServiceSiteContentOnePricingGroupsMax).optional(),
+  "bookingPageTitle": zod.string().max(updateStoreBodyServiceSiteContentOneBookingPageTitleMax).nullish(),
+  "bookingPageSubtitle": zod.string().max(updateStoreBodyServiceSiteContentOneBookingPageSubtitleMax).nullish(),
+  "bookingEmbedUrl": zod.string().max(updateStoreBodyServiceSiteContentOneBookingEmbedUrlMax).nullish(),
+  "bookingNotice": zod.string().max(updateStoreBodyServiceSiteContentOneBookingNoticeMax).nullish()
+}).nullish(),
   "buttonStyle": zod.enum(['square', 'rounded']).optional(),
   "isActive": zod.boolean().optional(),
   "demoMode": zod.boolean().optional(),
@@ -510,6 +1080,78 @@ export const updateStoreResponseDiscoveryTilesItemTwoIdMax = 80;
 export const updateStoreResponseDiscoveryTilesItemTwoLabelMax = 80;
 
 export const updateStoreResponseDiscoveryTilesMax = 12;
+
+export const updateStoreResponseServiceSiteContentOneAddressLine1Max = 160;
+
+export const updateStoreResponseServiceSiteContentOneAddressLine2Max = 160;
+
+export const updateStoreResponseServiceSiteContentOnePhoneMax = 40;
+
+export const updateStoreResponseServiceSiteContentOneEmailMax = 160;
+
+export const updateStoreResponseServiceSiteContentOneFacebookUrlMax = 300;
+
+export const updateStoreResponseServiceSiteContentOneInstagramUrlMax = 300;
+
+export const updateStoreResponseServiceSiteContentOneFaviconUrlMax = 300;
+
+export const updateStoreResponseServiceSiteContentOneHoursItemDaysMax = 80;
+
+export const updateStoreResponseServiceSiteContentOneHoursItemHoursMax = 80;
+
+export const updateStoreResponseServiceSiteContentOneHoursItemNoteMax = 120;
+
+export const updateStoreResponseServiceSiteContentOneHoursMax = 10;
+
+export const updateStoreResponseServiceSiteContentOneHeroSecondaryCtaLabelMax = 50;
+
+export const updateStoreResponseServiceSiteContentOneHeroSecondaryCtaHrefMax = 300;
+
+export const updateStoreResponseServiceSiteContentOneAboutHeadingMax = 120;
+
+export const updateStoreResponseServiceSiteContentOneAboutNameMax = 120;
+
+export const updateStoreResponseServiceSiteContentOneAboutRoleMax = 120;
+
+export const updateStoreResponseServiceSiteContentOneAboutBioMax = 2000;
+
+export const updateStoreResponseServiceSiteContentOneAboutImageUrlMax = 500;
+
+export const updateStoreResponseServiceSiteContentOneServicesHeadingMax = 120;
+
+export const updateStoreResponseServiceSiteContentOneServicesCtaLabelMax = 50;
+
+export const updateStoreResponseServiceSiteContentOneServicesItemIdMax = 60;
+
+export const updateStoreResponseServiceSiteContentOneServicesItemTitleMax = 120;
+
+export const updateStoreResponseServiceSiteContentOneServicesItemDescriptionMax = 600;
+
+export const updateStoreResponseServiceSiteContentOneServicesMax = 24;
+
+export const updateStoreResponseServiceSiteContentOnePricingHeadingMax = 120;
+
+export const updateStoreResponseServiceSiteContentOnePricingGroupsItemIdMax = 60;
+
+export const updateStoreResponseServiceSiteContentOnePricingGroupsItemTitleMax = 120;
+
+export const updateStoreResponseServiceSiteContentOnePricingGroupsItemNoteMax = 160;
+
+export const updateStoreResponseServiceSiteContentOnePricingGroupsItemItemsItemLabelMax = 120;
+
+export const updateStoreResponseServiceSiteContentOnePricingGroupsItemItemsItemPriceMax = 40;
+
+export const updateStoreResponseServiceSiteContentOnePricingGroupsItemItemsMax = 24;
+
+export const updateStoreResponseServiceSiteContentOnePricingGroupsMax = 12;
+
+export const updateStoreResponseServiceSiteContentOneBookingPageTitleMax = 120;
+
+export const updateStoreResponseServiceSiteContentOneBookingPageSubtitleMax = 300;
+
+export const updateStoreResponseServiceSiteContentOneBookingEmbedUrlMax = 500;
+
+export const updateStoreResponseServiceSiteContentOneBookingNoticeMax = 300;
 
 
 
@@ -545,12 +1187,54 @@ export const UpdateStoreResponse = zod.object({
   "label": zod.string().min(1).max(updateStoreResponseDiscoveryTilesItemTwoLabelMax),
   "visible": zod.boolean()
 })])).max(updateStoreResponseDiscoveryTilesMax).nullish(),
-  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid']).optional(),
+  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid', 'service_booking']).optional(),
   "homepageSections": zod.object({
   "showDiscovery": zod.boolean(),
   "showValues": zod.boolean(),
   "showFeatured": zod.boolean()
 }).optional(),
+  "serviceSiteContent": zod.object({
+  "addressLine1": zod.string().max(updateStoreResponseServiceSiteContentOneAddressLine1Max).nullish(),
+  "addressLine2": zod.string().max(updateStoreResponseServiceSiteContentOneAddressLine2Max).nullish(),
+  "phone": zod.string().max(updateStoreResponseServiceSiteContentOnePhoneMax).nullish(),
+  "email": zod.string().max(updateStoreResponseServiceSiteContentOneEmailMax).nullish(),
+  "facebookUrl": zod.string().max(updateStoreResponseServiceSiteContentOneFacebookUrlMax).nullish(),
+  "instagramUrl": zod.string().max(updateStoreResponseServiceSiteContentOneInstagramUrlMax).nullish(),
+  "faviconUrl": zod.string().max(updateStoreResponseServiceSiteContentOneFaviconUrlMax).nullish(),
+  "hours": zod.array(zod.object({
+  "days": zod.string().max(updateStoreResponseServiceSiteContentOneHoursItemDaysMax),
+  "hours": zod.string().max(updateStoreResponseServiceSiteContentOneHoursItemHoursMax),
+  "note": zod.string().max(updateStoreResponseServiceSiteContentOneHoursItemNoteMax).nullish()
+})).max(updateStoreResponseServiceSiteContentOneHoursMax).optional(),
+  "heroSecondaryCtaLabel": zod.string().max(updateStoreResponseServiceSiteContentOneHeroSecondaryCtaLabelMax).nullish(),
+  "heroSecondaryCtaHref": zod.string().max(updateStoreResponseServiceSiteContentOneHeroSecondaryCtaHrefMax).nullish(),
+  "aboutHeading": zod.string().max(updateStoreResponseServiceSiteContentOneAboutHeadingMax).nullish(),
+  "aboutName": zod.string().max(updateStoreResponseServiceSiteContentOneAboutNameMax).nullish(),
+  "aboutRole": zod.string().max(updateStoreResponseServiceSiteContentOneAboutRoleMax).nullish(),
+  "aboutBio": zod.string().max(updateStoreResponseServiceSiteContentOneAboutBioMax).nullish(),
+  "aboutImageUrl": zod.string().max(updateStoreResponseServiceSiteContentOneAboutImageUrlMax).nullish(),
+  "servicesHeading": zod.string().max(updateStoreResponseServiceSiteContentOneServicesHeadingMax).nullish(),
+  "servicesCtaLabel": zod.string().max(updateStoreResponseServiceSiteContentOneServicesCtaLabelMax).nullish(),
+  "services": zod.array(zod.object({
+  "id": zod.string().max(updateStoreResponseServiceSiteContentOneServicesItemIdMax),
+  "title": zod.string().max(updateStoreResponseServiceSiteContentOneServicesItemTitleMax),
+  "description": zod.string().max(updateStoreResponseServiceSiteContentOneServicesItemDescriptionMax)
+})).max(updateStoreResponseServiceSiteContentOneServicesMax).optional(),
+  "pricingHeading": zod.string().max(updateStoreResponseServiceSiteContentOnePricingHeadingMax).nullish(),
+  "pricingGroups": zod.array(zod.object({
+  "id": zod.string().max(updateStoreResponseServiceSiteContentOnePricingGroupsItemIdMax),
+  "title": zod.string().max(updateStoreResponseServiceSiteContentOnePricingGroupsItemTitleMax),
+  "note": zod.string().max(updateStoreResponseServiceSiteContentOnePricingGroupsItemNoteMax).nullish(),
+  "items": zod.array(zod.object({
+  "label": zod.string().max(updateStoreResponseServiceSiteContentOnePricingGroupsItemItemsItemLabelMax),
+  "price": zod.string().max(updateStoreResponseServiceSiteContentOnePricingGroupsItemItemsItemPriceMax).nullish()
+})).max(updateStoreResponseServiceSiteContentOnePricingGroupsItemItemsMax)
+})).max(updateStoreResponseServiceSiteContentOnePricingGroupsMax).optional(),
+  "bookingPageTitle": zod.string().max(updateStoreResponseServiceSiteContentOneBookingPageTitleMax).nullish(),
+  "bookingPageSubtitle": zod.string().max(updateStoreResponseServiceSiteContentOneBookingPageSubtitleMax).nullish(),
+  "bookingEmbedUrl": zod.string().max(updateStoreResponseServiceSiteContentOneBookingEmbedUrlMax).nullish(),
+  "bookingNotice": zod.string().max(updateStoreResponseServiceSiteContentOneBookingNoticeMax).nullish()
+}).nullish(),
   "buttonStyle": zod.enum(['square', 'rounded']).optional(),
   "isActive": zod.boolean(),
   "demoMode": zod.boolean(),
@@ -1430,10 +2114,82 @@ export const UpdateAdminDiscoveryTilesResponse = zod.object({
  */
 export const getAdminStorefrontDesignResponseFeaturedProductLimitMax = 12;
 
+export const getAdminStorefrontDesignResponseServiceSiteContentOneAddressLine1Max = 160;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneAddressLine2Max = 160;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOnePhoneMax = 40;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneEmailMax = 160;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneFacebookUrlMax = 300;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneInstagramUrlMax = 300;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneFaviconUrlMax = 300;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneHoursItemDaysMax = 80;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneHoursItemHoursMax = 80;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneHoursItemNoteMax = 120;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneHoursMax = 10;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneHeroSecondaryCtaLabelMax = 50;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneHeroSecondaryCtaHrefMax = 300;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneAboutHeadingMax = 120;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneAboutNameMax = 120;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneAboutRoleMax = 120;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneAboutBioMax = 2000;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneAboutImageUrlMax = 500;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneServicesHeadingMax = 120;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneServicesCtaLabelMax = 50;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneServicesItemIdMax = 60;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneServicesItemTitleMax = 120;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneServicesItemDescriptionMax = 600;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneServicesMax = 24;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOnePricingHeadingMax = 120;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemIdMax = 60;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemTitleMax = 120;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemNoteMax = 160;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemItemsItemLabelMax = 120;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemItemsItemPriceMax = 40;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemItemsMax = 24;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsMax = 12;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneBookingPageTitleMax = 120;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneBookingPageSubtitleMax = 300;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneBookingEmbedUrlMax = 500;
+
+export const getAdminStorefrontDesignResponseServiceSiteContentOneBookingNoticeMax = 300;
+
 
 
 export const GetAdminStorefrontDesignResponse = zod.object({
-  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid']),
+  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid', 'service_booking']),
   "homepageSections": zod.object({
   "showDiscovery": zod.boolean(),
   "showValues": zod.boolean(),
@@ -1447,7 +2203,50 @@ export const GetAdminStorefrontDesignResponse = zod.object({
   "shopNavigationLabel": zod.string().nullish(),
   "featuredSectionTitle": zod.string().nullish(),
   "featuredSectionDescription": zod.string().nullish(),
-  "featuredProductLimit": zod.number().min(1).max(getAdminStorefrontDesignResponseFeaturedProductLimitMax)
+  "featuredProductLimit": zod.number().min(1).max(getAdminStorefrontDesignResponseFeaturedProductLimitMax),
+  "logoImageUrl": zod.string().nullish(),
+  "serviceSiteContent": zod.object({
+  "addressLine1": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneAddressLine1Max).nullish(),
+  "addressLine2": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneAddressLine2Max).nullish(),
+  "phone": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOnePhoneMax).nullish(),
+  "email": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneEmailMax).nullish(),
+  "facebookUrl": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneFacebookUrlMax).nullish(),
+  "instagramUrl": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneInstagramUrlMax).nullish(),
+  "faviconUrl": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneFaviconUrlMax).nullish(),
+  "hours": zod.array(zod.object({
+  "days": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneHoursItemDaysMax),
+  "hours": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneHoursItemHoursMax),
+  "note": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneHoursItemNoteMax).nullish()
+})).max(getAdminStorefrontDesignResponseServiceSiteContentOneHoursMax).optional(),
+  "heroSecondaryCtaLabel": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneHeroSecondaryCtaLabelMax).nullish(),
+  "heroSecondaryCtaHref": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneHeroSecondaryCtaHrefMax).nullish(),
+  "aboutHeading": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneAboutHeadingMax).nullish(),
+  "aboutName": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneAboutNameMax).nullish(),
+  "aboutRole": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneAboutRoleMax).nullish(),
+  "aboutBio": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneAboutBioMax).nullish(),
+  "aboutImageUrl": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneAboutImageUrlMax).nullish(),
+  "servicesHeading": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneServicesHeadingMax).nullish(),
+  "servicesCtaLabel": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneServicesCtaLabelMax).nullish(),
+  "services": zod.array(zod.object({
+  "id": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneServicesItemIdMax),
+  "title": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneServicesItemTitleMax),
+  "description": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneServicesItemDescriptionMax)
+})).max(getAdminStorefrontDesignResponseServiceSiteContentOneServicesMax).optional(),
+  "pricingHeading": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOnePricingHeadingMax).nullish(),
+  "pricingGroups": zod.array(zod.object({
+  "id": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemIdMax),
+  "title": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemTitleMax),
+  "note": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemNoteMax).nullish(),
+  "items": zod.array(zod.object({
+  "label": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemItemsItemLabelMax),
+  "price": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemItemsItemPriceMax).nullish()
+})).max(getAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemItemsMax)
+})).max(getAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsMax).optional(),
+  "bookingPageTitle": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneBookingPageTitleMax).nullish(),
+  "bookingPageSubtitle": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneBookingPageSubtitleMax).nullish(),
+  "bookingEmbedUrl": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneBookingEmbedUrlMax).nullish(),
+  "bookingNotice": zod.string().max(getAdminStorefrontDesignResponseServiceSiteContentOneBookingNoticeMax).nullish()
+}).nullish()
 })
 
 
@@ -1470,10 +2269,82 @@ export const updateAdminStorefrontDesignBodyFeaturedSectionDescriptionMax = 220;
 
 export const updateAdminStorefrontDesignBodyFeaturedProductLimitMax = 12;
 
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneAddressLine1Max = 160;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneAddressLine2Max = 160;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOnePhoneMax = 40;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneEmailMax = 160;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneFacebookUrlMax = 300;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneInstagramUrlMax = 300;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneFaviconUrlMax = 300;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneHoursItemDaysMax = 80;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneHoursItemHoursMax = 80;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneHoursItemNoteMax = 120;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneHoursMax = 10;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneHeroSecondaryCtaLabelMax = 50;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneHeroSecondaryCtaHrefMax = 300;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneAboutHeadingMax = 120;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneAboutNameMax = 120;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneAboutRoleMax = 120;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneAboutBioMax = 2000;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneAboutImageUrlMax = 500;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneServicesHeadingMax = 120;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneServicesCtaLabelMax = 50;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneServicesItemIdMax = 60;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneServicesItemTitleMax = 120;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneServicesItemDescriptionMax = 600;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneServicesMax = 24;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOnePricingHeadingMax = 120;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOnePricingGroupsItemIdMax = 60;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOnePricingGroupsItemTitleMax = 120;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOnePricingGroupsItemNoteMax = 160;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOnePricingGroupsItemItemsItemLabelMax = 120;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOnePricingGroupsItemItemsItemPriceMax = 40;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOnePricingGroupsItemItemsMax = 24;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOnePricingGroupsMax = 12;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneBookingPageTitleMax = 120;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneBookingPageSubtitleMax = 300;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneBookingEmbedUrlMax = 500;
+
+export const updateAdminStorefrontDesignBodyServiceSiteContentOneBookingNoticeMax = 300;
+
 
 
 export const UpdateAdminStorefrontDesignBody = zod.object({
-  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid']).optional(),
+  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid', 'service_booking']).optional(),
   "homepageSections": zod.object({
   "showDiscovery": zod.boolean(),
   "showValues": zod.boolean(),
@@ -1487,15 +2358,130 @@ export const UpdateAdminStorefrontDesignBody = zod.object({
   "shopNavigationLabel": zod.string().max(updateAdminStorefrontDesignBodyShopNavigationLabelMax).nullish(),
   "featuredSectionTitle": zod.string().max(updateAdminStorefrontDesignBodyFeaturedSectionTitleMax).nullish(),
   "featuredSectionDescription": zod.string().max(updateAdminStorefrontDesignBodyFeaturedSectionDescriptionMax).nullish(),
-  "featuredProductLimit": zod.number().min(1).max(updateAdminStorefrontDesignBodyFeaturedProductLimitMax).optional()
+  "featuredProductLimit": zod.number().min(1).max(updateAdminStorefrontDesignBodyFeaturedProductLimitMax).optional(),
+  "logoImageUrl": zod.string().nullish(),
+  "serviceSiteContent": zod.object({
+  "addressLine1": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneAddressLine1Max).nullish(),
+  "addressLine2": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneAddressLine2Max).nullish(),
+  "phone": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOnePhoneMax).nullish(),
+  "email": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneEmailMax).nullish(),
+  "facebookUrl": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneFacebookUrlMax).nullish(),
+  "instagramUrl": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneInstagramUrlMax).nullish(),
+  "faviconUrl": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneFaviconUrlMax).nullish(),
+  "hours": zod.array(zod.object({
+  "days": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneHoursItemDaysMax),
+  "hours": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneHoursItemHoursMax),
+  "note": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneHoursItemNoteMax).nullish()
+})).max(updateAdminStorefrontDesignBodyServiceSiteContentOneHoursMax).optional(),
+  "heroSecondaryCtaLabel": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneHeroSecondaryCtaLabelMax).nullish(),
+  "heroSecondaryCtaHref": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneHeroSecondaryCtaHrefMax).nullish(),
+  "aboutHeading": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneAboutHeadingMax).nullish(),
+  "aboutName": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneAboutNameMax).nullish(),
+  "aboutRole": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneAboutRoleMax).nullish(),
+  "aboutBio": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneAboutBioMax).nullish(),
+  "aboutImageUrl": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneAboutImageUrlMax).nullish(),
+  "servicesHeading": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneServicesHeadingMax).nullish(),
+  "servicesCtaLabel": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneServicesCtaLabelMax).nullish(),
+  "services": zod.array(zod.object({
+  "id": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneServicesItemIdMax),
+  "title": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneServicesItemTitleMax),
+  "description": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneServicesItemDescriptionMax)
+})).max(updateAdminStorefrontDesignBodyServiceSiteContentOneServicesMax).optional(),
+  "pricingHeading": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOnePricingHeadingMax).nullish(),
+  "pricingGroups": zod.array(zod.object({
+  "id": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOnePricingGroupsItemIdMax),
+  "title": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOnePricingGroupsItemTitleMax),
+  "note": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOnePricingGroupsItemNoteMax).nullish(),
+  "items": zod.array(zod.object({
+  "label": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOnePricingGroupsItemItemsItemLabelMax),
+  "price": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOnePricingGroupsItemItemsItemPriceMax).nullish()
+})).max(updateAdminStorefrontDesignBodyServiceSiteContentOnePricingGroupsItemItemsMax)
+})).max(updateAdminStorefrontDesignBodyServiceSiteContentOnePricingGroupsMax).optional(),
+  "bookingPageTitle": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneBookingPageTitleMax).nullish(),
+  "bookingPageSubtitle": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneBookingPageSubtitleMax).nullish(),
+  "bookingEmbedUrl": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneBookingEmbedUrlMax).nullish(),
+  "bookingNotice": zod.string().max(updateAdminStorefrontDesignBodyServiceSiteContentOneBookingNoticeMax).nullish()
+}).nullish()
 })
 
 export const updateAdminStorefrontDesignResponseFeaturedProductLimitMax = 12;
 
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneAddressLine1Max = 160;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneAddressLine2Max = 160;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOnePhoneMax = 40;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneEmailMax = 160;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneFacebookUrlMax = 300;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneInstagramUrlMax = 300;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneFaviconUrlMax = 300;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneHoursItemDaysMax = 80;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneHoursItemHoursMax = 80;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneHoursItemNoteMax = 120;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneHoursMax = 10;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneHeroSecondaryCtaLabelMax = 50;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneHeroSecondaryCtaHrefMax = 300;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneAboutHeadingMax = 120;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneAboutNameMax = 120;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneAboutRoleMax = 120;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneAboutBioMax = 2000;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneAboutImageUrlMax = 500;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneServicesHeadingMax = 120;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneServicesCtaLabelMax = 50;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneServicesItemIdMax = 60;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneServicesItemTitleMax = 120;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneServicesItemDescriptionMax = 600;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneServicesMax = 24;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOnePricingHeadingMax = 120;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemIdMax = 60;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemTitleMax = 120;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemNoteMax = 160;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemItemsItemLabelMax = 120;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemItemsItemPriceMax = 40;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemItemsMax = 24;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsMax = 12;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneBookingPageTitleMax = 120;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneBookingPageSubtitleMax = 300;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneBookingEmbedUrlMax = 500;
+
+export const updateAdminStorefrontDesignResponseServiceSiteContentOneBookingNoticeMax = 300;
+
 
 
 export const UpdateAdminStorefrontDesignResponse = zod.object({
-  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid']),
+  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid', 'service_booking']),
   "homepageSections": zod.object({
   "showDiscovery": zod.boolean(),
   "showValues": zod.boolean(),
@@ -1509,7 +2495,50 @@ export const UpdateAdminStorefrontDesignResponse = zod.object({
   "shopNavigationLabel": zod.string().nullish(),
   "featuredSectionTitle": zod.string().nullish(),
   "featuredSectionDescription": zod.string().nullish(),
-  "featuredProductLimit": zod.number().min(1).max(updateAdminStorefrontDesignResponseFeaturedProductLimitMax)
+  "featuredProductLimit": zod.number().min(1).max(updateAdminStorefrontDesignResponseFeaturedProductLimitMax),
+  "logoImageUrl": zod.string().nullish(),
+  "serviceSiteContent": zod.object({
+  "addressLine1": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneAddressLine1Max).nullish(),
+  "addressLine2": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneAddressLine2Max).nullish(),
+  "phone": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOnePhoneMax).nullish(),
+  "email": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneEmailMax).nullish(),
+  "facebookUrl": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneFacebookUrlMax).nullish(),
+  "instagramUrl": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneInstagramUrlMax).nullish(),
+  "faviconUrl": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneFaviconUrlMax).nullish(),
+  "hours": zod.array(zod.object({
+  "days": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneHoursItemDaysMax),
+  "hours": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneHoursItemHoursMax),
+  "note": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneHoursItemNoteMax).nullish()
+})).max(updateAdminStorefrontDesignResponseServiceSiteContentOneHoursMax).optional(),
+  "heroSecondaryCtaLabel": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneHeroSecondaryCtaLabelMax).nullish(),
+  "heroSecondaryCtaHref": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneHeroSecondaryCtaHrefMax).nullish(),
+  "aboutHeading": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneAboutHeadingMax).nullish(),
+  "aboutName": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneAboutNameMax).nullish(),
+  "aboutRole": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneAboutRoleMax).nullish(),
+  "aboutBio": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneAboutBioMax).nullish(),
+  "aboutImageUrl": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneAboutImageUrlMax).nullish(),
+  "servicesHeading": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneServicesHeadingMax).nullish(),
+  "servicesCtaLabel": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneServicesCtaLabelMax).nullish(),
+  "services": zod.array(zod.object({
+  "id": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneServicesItemIdMax),
+  "title": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneServicesItemTitleMax),
+  "description": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneServicesItemDescriptionMax)
+})).max(updateAdminStorefrontDesignResponseServiceSiteContentOneServicesMax).optional(),
+  "pricingHeading": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOnePricingHeadingMax).nullish(),
+  "pricingGroups": zod.array(zod.object({
+  "id": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemIdMax),
+  "title": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemTitleMax),
+  "note": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemNoteMax).nullish(),
+  "items": zod.array(zod.object({
+  "label": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemItemsItemLabelMax),
+  "price": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemItemsItemPriceMax).nullish()
+})).max(updateAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsItemItemsMax)
+})).max(updateAdminStorefrontDesignResponseServiceSiteContentOnePricingGroupsMax).optional(),
+  "bookingPageTitle": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneBookingPageTitleMax).nullish(),
+  "bookingPageSubtitle": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneBookingPageSubtitleMax).nullish(),
+  "bookingEmbedUrl": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneBookingEmbedUrlMax).nullish(),
+  "bookingNotice": zod.string().max(updateAdminStorefrontDesignResponseServiceSiteContentOneBookingNoticeMax).nullish()
+}).nullish()
 })
 
 
@@ -2062,6 +3091,78 @@ export const resolveStorefrontByDomainResponseDiscoveryTilesItemTwoLabelMax = 80
 
 export const resolveStorefrontByDomainResponseDiscoveryTilesMax = 12;
 
+export const resolveStorefrontByDomainResponseServiceSiteContentOneAddressLine1Max = 160;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneAddressLine2Max = 160;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOnePhoneMax = 40;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneEmailMax = 160;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneFacebookUrlMax = 300;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneInstagramUrlMax = 300;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneFaviconUrlMax = 300;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneHoursItemDaysMax = 80;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneHoursItemHoursMax = 80;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneHoursItemNoteMax = 120;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneHoursMax = 10;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneHeroSecondaryCtaLabelMax = 50;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneHeroSecondaryCtaHrefMax = 300;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneAboutHeadingMax = 120;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneAboutNameMax = 120;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneAboutRoleMax = 120;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneAboutBioMax = 2000;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneAboutImageUrlMax = 500;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneServicesHeadingMax = 120;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneServicesCtaLabelMax = 50;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneServicesItemIdMax = 60;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneServicesItemTitleMax = 120;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneServicesItemDescriptionMax = 600;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneServicesMax = 24;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOnePricingHeadingMax = 120;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOnePricingGroupsItemIdMax = 60;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOnePricingGroupsItemTitleMax = 120;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOnePricingGroupsItemNoteMax = 160;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOnePricingGroupsItemItemsItemLabelMax = 120;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOnePricingGroupsItemItemsItemPriceMax = 40;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOnePricingGroupsItemItemsMax = 24;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOnePricingGroupsMax = 12;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneBookingPageTitleMax = 120;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneBookingPageSubtitleMax = 300;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneBookingEmbedUrlMax = 500;
+
+export const resolveStorefrontByDomainResponseServiceSiteContentOneBookingNoticeMax = 300;
+
 
 
 export const ResolveStorefrontByDomainResponse = zod.object({
@@ -2096,12 +3197,54 @@ export const ResolveStorefrontByDomainResponse = zod.object({
   "label": zod.string().min(1).max(resolveStorefrontByDomainResponseDiscoveryTilesItemTwoLabelMax),
   "visible": zod.boolean()
 })])).max(resolveStorefrontByDomainResponseDiscoveryTilesMax).nullish(),
-  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid']).optional(),
+  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid', 'service_booking']).optional(),
   "homepageSections": zod.object({
   "showDiscovery": zod.boolean(),
   "showValues": zod.boolean(),
   "showFeatured": zod.boolean()
 }).optional(),
+  "serviceSiteContent": zod.object({
+  "addressLine1": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneAddressLine1Max).nullish(),
+  "addressLine2": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneAddressLine2Max).nullish(),
+  "phone": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOnePhoneMax).nullish(),
+  "email": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneEmailMax).nullish(),
+  "facebookUrl": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneFacebookUrlMax).nullish(),
+  "instagramUrl": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneInstagramUrlMax).nullish(),
+  "faviconUrl": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneFaviconUrlMax).nullish(),
+  "hours": zod.array(zod.object({
+  "days": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneHoursItemDaysMax),
+  "hours": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneHoursItemHoursMax),
+  "note": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneHoursItemNoteMax).nullish()
+})).max(resolveStorefrontByDomainResponseServiceSiteContentOneHoursMax).optional(),
+  "heroSecondaryCtaLabel": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneHeroSecondaryCtaLabelMax).nullish(),
+  "heroSecondaryCtaHref": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneHeroSecondaryCtaHrefMax).nullish(),
+  "aboutHeading": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneAboutHeadingMax).nullish(),
+  "aboutName": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneAboutNameMax).nullish(),
+  "aboutRole": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneAboutRoleMax).nullish(),
+  "aboutBio": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneAboutBioMax).nullish(),
+  "aboutImageUrl": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneAboutImageUrlMax).nullish(),
+  "servicesHeading": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneServicesHeadingMax).nullish(),
+  "servicesCtaLabel": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneServicesCtaLabelMax).nullish(),
+  "services": zod.array(zod.object({
+  "id": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneServicesItemIdMax),
+  "title": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneServicesItemTitleMax),
+  "description": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneServicesItemDescriptionMax)
+})).max(resolveStorefrontByDomainResponseServiceSiteContentOneServicesMax).optional(),
+  "pricingHeading": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOnePricingHeadingMax).nullish(),
+  "pricingGroups": zod.array(zod.object({
+  "id": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOnePricingGroupsItemIdMax),
+  "title": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOnePricingGroupsItemTitleMax),
+  "note": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOnePricingGroupsItemNoteMax).nullish(),
+  "items": zod.array(zod.object({
+  "label": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOnePricingGroupsItemItemsItemLabelMax),
+  "price": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOnePricingGroupsItemItemsItemPriceMax).nullish()
+})).max(resolveStorefrontByDomainResponseServiceSiteContentOnePricingGroupsItemItemsMax)
+})).max(resolveStorefrontByDomainResponseServiceSiteContentOnePricingGroupsMax).optional(),
+  "bookingPageTitle": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneBookingPageTitleMax).nullish(),
+  "bookingPageSubtitle": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneBookingPageSubtitleMax).nullish(),
+  "bookingEmbedUrl": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneBookingEmbedUrlMax).nullish(),
+  "bookingNotice": zod.string().max(resolveStorefrontByDomainResponseServiceSiteContentOneBookingNoticeMax).nullish()
+}).nullish(),
   "buttonStyle": zod.enum(['square', 'rounded']).optional()
 })
 
@@ -2124,6 +3267,78 @@ export const getStorefrontConfigResponseDiscoveryTilesItemTwoIdMax = 80;
 export const getStorefrontConfigResponseDiscoveryTilesItemTwoLabelMax = 80;
 
 export const getStorefrontConfigResponseDiscoveryTilesMax = 12;
+
+export const getStorefrontConfigResponseServiceSiteContentOneAddressLine1Max = 160;
+
+export const getStorefrontConfigResponseServiceSiteContentOneAddressLine2Max = 160;
+
+export const getStorefrontConfigResponseServiceSiteContentOnePhoneMax = 40;
+
+export const getStorefrontConfigResponseServiceSiteContentOneEmailMax = 160;
+
+export const getStorefrontConfigResponseServiceSiteContentOneFacebookUrlMax = 300;
+
+export const getStorefrontConfigResponseServiceSiteContentOneInstagramUrlMax = 300;
+
+export const getStorefrontConfigResponseServiceSiteContentOneFaviconUrlMax = 300;
+
+export const getStorefrontConfigResponseServiceSiteContentOneHoursItemDaysMax = 80;
+
+export const getStorefrontConfigResponseServiceSiteContentOneHoursItemHoursMax = 80;
+
+export const getStorefrontConfigResponseServiceSiteContentOneHoursItemNoteMax = 120;
+
+export const getStorefrontConfigResponseServiceSiteContentOneHoursMax = 10;
+
+export const getStorefrontConfigResponseServiceSiteContentOneHeroSecondaryCtaLabelMax = 50;
+
+export const getStorefrontConfigResponseServiceSiteContentOneHeroSecondaryCtaHrefMax = 300;
+
+export const getStorefrontConfigResponseServiceSiteContentOneAboutHeadingMax = 120;
+
+export const getStorefrontConfigResponseServiceSiteContentOneAboutNameMax = 120;
+
+export const getStorefrontConfigResponseServiceSiteContentOneAboutRoleMax = 120;
+
+export const getStorefrontConfigResponseServiceSiteContentOneAboutBioMax = 2000;
+
+export const getStorefrontConfigResponseServiceSiteContentOneAboutImageUrlMax = 500;
+
+export const getStorefrontConfigResponseServiceSiteContentOneServicesHeadingMax = 120;
+
+export const getStorefrontConfigResponseServiceSiteContentOneServicesCtaLabelMax = 50;
+
+export const getStorefrontConfigResponseServiceSiteContentOneServicesItemIdMax = 60;
+
+export const getStorefrontConfigResponseServiceSiteContentOneServicesItemTitleMax = 120;
+
+export const getStorefrontConfigResponseServiceSiteContentOneServicesItemDescriptionMax = 600;
+
+export const getStorefrontConfigResponseServiceSiteContentOneServicesMax = 24;
+
+export const getStorefrontConfigResponseServiceSiteContentOnePricingHeadingMax = 120;
+
+export const getStorefrontConfigResponseServiceSiteContentOnePricingGroupsItemIdMax = 60;
+
+export const getStorefrontConfigResponseServiceSiteContentOnePricingGroupsItemTitleMax = 120;
+
+export const getStorefrontConfigResponseServiceSiteContentOnePricingGroupsItemNoteMax = 160;
+
+export const getStorefrontConfigResponseServiceSiteContentOnePricingGroupsItemItemsItemLabelMax = 120;
+
+export const getStorefrontConfigResponseServiceSiteContentOnePricingGroupsItemItemsItemPriceMax = 40;
+
+export const getStorefrontConfigResponseServiceSiteContentOnePricingGroupsItemItemsMax = 24;
+
+export const getStorefrontConfigResponseServiceSiteContentOnePricingGroupsMax = 12;
+
+export const getStorefrontConfigResponseServiceSiteContentOneBookingPageTitleMax = 120;
+
+export const getStorefrontConfigResponseServiceSiteContentOneBookingPageSubtitleMax = 300;
+
+export const getStorefrontConfigResponseServiceSiteContentOneBookingEmbedUrlMax = 500;
+
+export const getStorefrontConfigResponseServiceSiteContentOneBookingNoticeMax = 300;
 
 
 
@@ -2159,12 +3374,54 @@ export const GetStorefrontConfigResponse = zod.object({
   "label": zod.string().min(1).max(getStorefrontConfigResponseDiscoveryTilesItemTwoLabelMax),
   "visible": zod.boolean()
 })])).max(getStorefrontConfigResponseDiscoveryTilesMax).nullish(),
-  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid']).optional(),
+  "homepageLayout": zod.enum(['editorial', 'lookbook', 'collection_grid', 'service_booking']).optional(),
   "homepageSections": zod.object({
   "showDiscovery": zod.boolean(),
   "showValues": zod.boolean(),
   "showFeatured": zod.boolean()
 }).optional(),
+  "serviceSiteContent": zod.object({
+  "addressLine1": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneAddressLine1Max).nullish(),
+  "addressLine2": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneAddressLine2Max).nullish(),
+  "phone": zod.string().max(getStorefrontConfigResponseServiceSiteContentOnePhoneMax).nullish(),
+  "email": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneEmailMax).nullish(),
+  "facebookUrl": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneFacebookUrlMax).nullish(),
+  "instagramUrl": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneInstagramUrlMax).nullish(),
+  "faviconUrl": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneFaviconUrlMax).nullish(),
+  "hours": zod.array(zod.object({
+  "days": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneHoursItemDaysMax),
+  "hours": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneHoursItemHoursMax),
+  "note": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneHoursItemNoteMax).nullish()
+})).max(getStorefrontConfigResponseServiceSiteContentOneHoursMax).optional(),
+  "heroSecondaryCtaLabel": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneHeroSecondaryCtaLabelMax).nullish(),
+  "heroSecondaryCtaHref": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneHeroSecondaryCtaHrefMax).nullish(),
+  "aboutHeading": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneAboutHeadingMax).nullish(),
+  "aboutName": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneAboutNameMax).nullish(),
+  "aboutRole": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneAboutRoleMax).nullish(),
+  "aboutBio": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneAboutBioMax).nullish(),
+  "aboutImageUrl": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneAboutImageUrlMax).nullish(),
+  "servicesHeading": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneServicesHeadingMax).nullish(),
+  "servicesCtaLabel": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneServicesCtaLabelMax).nullish(),
+  "services": zod.array(zod.object({
+  "id": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneServicesItemIdMax),
+  "title": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneServicesItemTitleMax),
+  "description": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneServicesItemDescriptionMax)
+})).max(getStorefrontConfigResponseServiceSiteContentOneServicesMax).optional(),
+  "pricingHeading": zod.string().max(getStorefrontConfigResponseServiceSiteContentOnePricingHeadingMax).nullish(),
+  "pricingGroups": zod.array(zod.object({
+  "id": zod.string().max(getStorefrontConfigResponseServiceSiteContentOnePricingGroupsItemIdMax),
+  "title": zod.string().max(getStorefrontConfigResponseServiceSiteContentOnePricingGroupsItemTitleMax),
+  "note": zod.string().max(getStorefrontConfigResponseServiceSiteContentOnePricingGroupsItemNoteMax).nullish(),
+  "items": zod.array(zod.object({
+  "label": zod.string().max(getStorefrontConfigResponseServiceSiteContentOnePricingGroupsItemItemsItemLabelMax),
+  "price": zod.string().max(getStorefrontConfigResponseServiceSiteContentOnePricingGroupsItemItemsItemPriceMax).nullish()
+})).max(getStorefrontConfigResponseServiceSiteContentOnePricingGroupsItemItemsMax)
+})).max(getStorefrontConfigResponseServiceSiteContentOnePricingGroupsMax).optional(),
+  "bookingPageTitle": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneBookingPageTitleMax).nullish(),
+  "bookingPageSubtitle": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneBookingPageSubtitleMax).nullish(),
+  "bookingEmbedUrl": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneBookingEmbedUrlMax).nullish(),
+  "bookingNotice": zod.string().max(getStorefrontConfigResponseServiceSiteContentOneBookingNoticeMax).nullish()
+}).nullish(),
   "buttonStyle": zod.enum(['square', 'rounded']).optional()
 })
 
